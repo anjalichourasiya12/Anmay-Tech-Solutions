@@ -4,7 +4,6 @@ import {
   ChevronDown,
   Cloud,
   Code2,
-  Database,
   Gauge,
   Headphones,
   Laptop,
@@ -53,7 +52,7 @@ const services = [
   },
   {
     icon: Laptop,
-    title: "Desktop Application",
+    title: "Desktop Application Develop",
     text: "Secure desktop software for business operations.",
     tone: "orange",
   },
@@ -72,53 +71,63 @@ const services = [
 ];
 
 const stats = [
-  { icon: Users, value: "150+", label: "Projects Delivered" },
-  { icon: Smile, value: "90+", label: "Happy Clients" },
+  { icon: Users, value: "50+", label: "Projects Delivered" },
+  { icon: Smile, value: "40+", label: "Happy Clients" },
   { icon: ShieldCheck, value: "5+", label: "Years Experience" },
-  { icon: Code2, value: "30+", label: "Expert Developers" },
-  { icon: Star, value: "100%", label: "Client Satisfaction" },
+  { icon: Code2, value: "10+", label: "Expert Developers" },
+  { icon: Star, value: "99.99%", label: "Client Satisfaction" },
 ];
 
 const projects = [
   {
-    type: "Web Application",
-    title: "Fintech Dashboard Platform",
-    tags: ["React", "Node.js", "MongoDB"],
+    type: "CRM Solution",
+    title: "Smart Customer Relationship & Notification Management System",
+    tags: ["Next.js", "NestJS", "MySQL"],
     visual: "dashboard",
+    image: "/project-crm.png",
   },
   {
-    type: "Mobile App",
-    title: "E-Commerce Mobile App",
-    tags: ["Flutter", "Firebase", "Dart"],
+    type: "Gaming Platform",
+    title: "Multi-Game Mobile Application - Ludo, Sudoku & Casual Gaming Platform",
+    tags: ["Laravel", "Next.js", "Flutter", "Firebase", "Dart"],
     visual: "mobile",
   },
   {
-    type: "Web Development",
-    title: "Corporate Website Redesign",
-    tags: ["Next.js", "Tailwind CSS", "Strapi"],
-    visual: "website",
+    type: "AI Automation",
+    title: "AI Chatbot Assistant - Intelligent Customer Support & Business Automation Platform",
+    tags: ["Python", "AI", "Machine Learning", "Next.js"],
+    visual: "chat",
+    image: "/project-ai-chatbot.png",
   },
   {
-    type: "AI Solution",
-    title: "AI Chatbot Assistant",
-    tags: ["Python", "OpenAI", "LangChain"],
-    visual: "chat",
+    type: "Chrome Extension",
+    title: "LinkedIn AI Comment Assistant - Smart Engagement & Job Search Automation",
+    tags: ["JavaScript", "AI Integration", "Chrome APIs"],
+    visual: "website",
+    image: "/project-linkedin-ai-comment.png",
+  },
+  {
+    type: "E-Commerce App",
+    title: "E-Commerce Mobile App - Smart Online Shopping & Order Management Platform",
+    tags: ["Next.js", "Laravel", "Flutter"],
+    visual: "mobile",
+    image: "/project-ecommerce-mobile.png",
   },
 ];
 
 const technologies = [
-  "React",
-  "Next.js",
-  "Flutter",
-  "Node.js",
-  "Python",
-  "Laravel",
-  "AWS",
-  "Google Cloud",
-  "MongoDB",
-  "PostgreSQL",
-  "Docker",
-  "Kubernetes",
+  { icon: "R", name: "React" },
+  { icon: "N", name: "Next.js" },
+  { icon: "F", name: "Flutter" },
+  { icon: "JS", name: "Node.js" },
+  { icon: "PY", name: "Python" },
+  { icon: "L", name: "Laravel" },
+  { icon: "AWS", name: "AWS" },
+  { icon: "G", name: "Google Cloud" },
+  { icon: "SQL", name: "MySQL" },
+  { icon: "PG", name: "PostgreSQL" },
+  { icon: "D", name: "Docker" },
+  { icon: "NEST", name: "NestJS" },
 ];
 
 const testimonials = [
@@ -306,11 +315,51 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative z-10 mx-auto -mt-1 max-w-[1460px] rounded-2xl bg-white px-5 py-6 shadow-[0_22px_70px_rgba(15,23,42,0.12)]" data-reveal id="services">
-        <p className="mb-5 text-center text-xs font-black uppercase tracking-wider text-[#0A3674]">
-          Our Services
-        </p>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
+      <section className="about-section relative overflow-hidden px-6 py-12 lg:px-10" data-reveal id="about">
+        <div className="about-glow" aria-hidden="true" />
+        <div className="mx-auto grid max-w-[1460px] gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="about-title" data-reveal>
+            <p>About Anmay Tech Solutions</p>
+            <h2>Technology partners for scalable digital transformation.</h2>
+          </div>
+          <div className="about-content" data-reveal>
+            <p>
+              <strong>Anmay Tech Solutions</strong> is a technology-driven software development company dedicated to helping businesses transform ideas into innovative digital solutions. We specialize in building high-performance web applications, mobile apps, enterprise software, AI-powered solutions, and cloud-based platforms tailored to meet modern business needs.
+            </p>
+            <p>
+              Our team combines technical expertise, creative thinking, and industry best practices to deliver scalable, secure, and user-friendly software. From startups to established enterprises, we partner with clients to create digital products that drive growth, improve efficiency, and enhance customer experiences.
+            </p>
+            <p>
+              At Anmay Tech Solutions, we believe in quality, transparency, and long-term partnerships. Every project is approached with a focus on innovation, reliability, and delivering measurable business value.
+            </p>
+            <div className="about-pill-grid">
+              <article>
+                <span>
+                  <Rocket className="h-6 w-6" />
+                </span>
+                <h3>Our Mission</h3>
+                <p>To empower businesses with innovative, reliable, and scalable technology solutions that accelerate digital transformation and long-term success.</p>
+              </article>
+              <article>
+                <span>
+                  <ShieldCheck className="h-6 w-6" />
+                </span>
+                <h3>Our Vision</h3>
+                <p>To become a trusted global technology partner recognized for delivering cutting-edge software solutions and exceptional customer experiences.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="services-section relative z-10 overflow-hidden px-6 py-10 lg:px-10" data-reveal id="services">
+        <div className="services-glow" aria-hidden="true" />
+        <div className="mx-auto max-w-[1460px]">
+          <div className="services-heading">
+            <p>Our Services</p>
+            <h2>Premium Digital Engineering for Modern Businesses</h2>
+          </div>
+        <div className="services-grid grid gap-4 md:grid-cols-2 xl:grid-cols-6">
           {services.map((service, index) => (
             <article className={`service-card tone-${service.tone}`} data-reveal key={service.title} style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}>
               <div className="service-icon">
@@ -324,17 +373,24 @@ export default function Home() {
             </article>
           ))}
         </div>
+        </div>
       </section>
 
-      <section className="mx-auto mt-5 max-w-[1460px] px-6 lg:px-10" data-reveal>
-        <div className="stats-bar grid overflow-hidden rounded-xl bg-[#031A45] text-white shadow-[0_20px_60px_rgba(3,26,69,0.18)] sm:grid-cols-2 lg:grid-cols-5">
+      <section className="stats-section mx-auto max-w-[1460px] px-6 py-8 lg:px-10" data-reveal>
+        <div className="stats-bar grid overflow-hidden text-white sm:grid-cols-2 lg:grid-cols-5">
           {stats.map((stat) => (
             <div className="stat-item" key={stat.label}>
               <span>
                 <stat.icon className="h-8 w-8" />
               </span>
               <div>
-                <strong data-count={stat.value.replace(/\D/g, "")} data-count-display={stat.value} data-suffix={stat.value.replace(/\d/g, "")}>0{stat.value.replace(/\d/g, "")}</strong>
+                <strong
+                  data-count={Number.parseFloat(stat.value)}
+                  data-count-display={stat.value}
+                  data-suffix={stat.value.replace(/[0-9.]/g, "")}
+                >
+                  0{stat.value.replace(/[0-9.]/g, "")}
+                </strong>
                 <p>{stat.label}</p>
               </div>
             </div>
@@ -342,12 +398,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1460px] px-6 py-8 lg:px-10" data-reveal>
-        <SectionHeader title="Our Recent Projects" action="View All Projects" />
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+      <section className="projects-section relative overflow-hidden px-6 py-12 lg:px-10" data-reveal>
+        <div className="projects-glow" aria-hidden="true" />
+        <div className="mx-auto max-w-[1460px]">
+          <SectionHeader title="Our Recent Projects" action="View All Projects" />
+        <div className="projects-grid grid gap-6 md:grid-cols-2 xl:grid-cols-5">
           {projects.map((project, index) => (
             <article className="project-card" data-reveal key={project.title} style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}>
-              <ProjectVisual type={project.visual} />
+              <ProjectVisual image={project.image} title={project.title} type={project.visual} />
               <div className="p-5">
                 <p className="text-xs font-black uppercase text-[#0A5BD7]">
                   {project.type}
@@ -367,19 +425,29 @@ export default function Home() {
             </article>
           ))}
         </div>
+        </div>
       </section>
 
-      <section className="mx-auto max-w-[1460px] px-6 pb-8 lg:px-10" data-reveal>
-        <p className="mb-5 text-center text-xs font-black uppercase tracking-wider text-[#0A3674]">
-          Technologies We Use
-        </p>
-        <div className="tech-strip grid grid-cols-2 gap-4 rounded-2xl bg-white p-6 shadow-[0_18px_55px_rgba(15,23,42,0.08)] sm:grid-cols-4 lg:grid-cols-12">
-          {technologies.map((tech, index) => (
-            <div className="tech-item" data-reveal key={tech} style={{ "--reveal-delay": `${index * 35}ms` } as CSSProperties}>
-              <Database className="h-8 w-8" />
-              <span>{tech}</span>
-            </div>
-          ))}
+      <section className="tech-section relative overflow-hidden px-6 py-10 lg:px-10" data-reveal>
+        <div className="tech-glow" aria-hidden="true" />
+        <div className="mx-auto max-w-[1460px]">
+          <div className="tech-heading">
+            <p>Technologies We Use</p>
+            <h2>Modern stacks selected for speed, security, and scale.</h2>
+          </div>
+          <div className="tech-strip grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-12">
+            {technologies.map((tech, index) => (
+              <div
+                className="tech-item"
+                data-reveal
+                key={tech.name}
+                style={{ "--reveal-delay": `${index * 35}ms` } as CSSProperties}
+              >
+                <strong aria-hidden="true">{tech.icon}</strong>
+                <span>{tech.name}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -478,14 +546,32 @@ function SectionHeader({ title, action }: { title: string; action: string }) {
   );
 }
 
-function ProjectVisual({ type }: { type: string }) {
+function ProjectVisual({ image, title, type }: { image?: string; title: string; type: string }) {
   return (
-    <div className={`project-visual visual-${type}`}>
-      <div className="visual-panel">
-        {type === "dashboard" ? <Gauge className="h-12 w-12" /> : null}
-        {type === "mobile" ? <Smartphone className="h-12 w-12" /> : null}
-        {type === "website" ? <Laptop className="h-12 w-12" /> : null}
-        {type === "chat" ? <Bot className="h-12 w-12" /> : null}
+    <div className={`project-visual visual-${type} ${image ? "has-project-image" : ""}`}>
+      <span className="project-orbit project-orbit-one" />
+      <span className="project-orbit project-orbit-two" />
+      <div className="project-depth-grid" />
+      {image ? (
+        <Image
+          alt={title}
+          className="project-visual-image"
+          fill
+          sizes="(min-width: 1280px) 280px, (min-width: 768px) 50vw, 100vw"
+          src={image}
+        />
+      ) : (
+        <div className="visual-panel">
+          {type === "dashboard" ? <Gauge className="h-12 w-12" /> : null}
+          {type === "mobile" ? <Smartphone className="h-12 w-12" /> : null}
+          {type === "website" ? <Laptop className="h-12 w-12" /> : null}
+          {type === "chat" ? <Bot className="h-12 w-12" /> : null}
+        </div>
+      )}
+      <div className="project-visual-dock">
+        <span />
+        <span />
+        <span />
       </div>
     </div>
   );

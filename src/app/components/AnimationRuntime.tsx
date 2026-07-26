@@ -140,13 +140,14 @@ export function AnimationRuntime() {
           const target = entry.target as HTMLElement;
           const end = Number(target.dataset.count ?? "0");
           const suffix = target.dataset.suffix ?? "";
+          const decimals = Number.isInteger(end) ? 0 : 2;
           const duration = 1300;
           const start = performance.now();
 
           const animateCount = (now: number) => {
             const progressValue = Math.min(1, (now - start) / duration);
             const eased = 1 - Math.pow(1 - progressValue, 3);
-            target.textContent = `${Math.round(end * eased)}${suffix}`;
+            target.textContent = `${decimals ? (end * eased).toFixed(decimals) : Math.round(end * eased)}${suffix}`;
 
             if (progressValue < 1) {
               requestAnimationFrame(animateCount);
