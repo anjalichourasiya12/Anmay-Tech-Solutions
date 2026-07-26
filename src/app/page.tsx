@@ -18,6 +18,8 @@ import {
   Users,
 } from "lucide-react";
 import Image from "next/image";
+import type { CSSProperties } from "react";
+import { AnimationRuntime } from "@/app/components/AnimationRuntime";
 import { TechOrbit } from "@/app/components/TechOrbit";
 
 const navItems = [
@@ -160,17 +162,19 @@ const blogPosts = [
 
 export default function Home() {
   return (
-    <main className="min-h-svh bg-[#F6F8FC] text-[#07142B]">
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/92 shadow-sm backdrop-blur-2xl">
-        <nav className="mx-auto grid h-[82px] max-w-[1500px] grid-cols-[220px_1fr_auto] items-center gap-8 px-6 lg:px-10">
-          <a className="flex items-center" href="#">
+    <main className="page-shell min-h-svh bg-[#F6F8FC] text-[#07142B]">
+      <AnimationRuntime />
+      <header className="site-header sticky top-0 z-50 border-b border-slate-200/80 bg-white/92 shadow-sm backdrop-blur-2xl" data-site-header>
+        <nav className="mx-auto grid h-[82px] max-w-[1500px] grid-cols-[210px_1fr_auto] items-center gap-8 px-6 lg:px-10">
+          <a className="header-logo-link flex items-center" href="#">
             <Image
               alt="Anmay Tech Solutions logo"
-              className="h-[58px] w-[218px] object-contain object-left"
-              height={72}
+              className="header-logo h-auto w-[190px] object-contain object-left"
+              height={412}
+              unoptimized
               priority
-              src="/anmay-header-logo.svg"
-              width={270}
+              src="/anmay-header-logo-premium.png"
+              width={1566}
             />
           </a>
 
@@ -195,7 +199,7 @@ export default function Home() {
           </div>
 
           <a
-            className="hidden h-[50px] items-center gap-3 rounded-md bg-[#031A45] px-6 text-sm font-bold text-white shadow-[0_16px_34px_rgba(3,26,69,0.22)] transition-transform hover:-translate-y-0.5 md:flex"
+            className="nav-contact hidden h-[50px] items-center gap-3 rounded-md bg-[#031A45] px-6 text-sm font-bold text-white shadow-[0_16px_34px_rgba(3,26,69,0.22)] transition-transform hover:-translate-y-0.5 md:flex"
             href="mailto:info@anmaytech.com"
           >
             Contact Us
@@ -205,9 +209,10 @@ export default function Home() {
       </header>
 
       <section className="relative overflow-hidden bg-white">
+        <div className="ambient-mesh" aria-hidden="true" />
         <div className="mx-auto grid min-h-[520px] max-w-[1500px] items-center gap-8 px-6 py-10 lg:grid-cols-[0.9fr_1.1fr] lg:px-10">
           <div className="relative z-10 max-w-[700px]">
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-black uppercase tracking-wide text-[#07142B] shadow-sm">
+            <div className="hero-sequence inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-black uppercase tracking-wide text-[#07142B] shadow-sm" style={{ "--hero-delay": "90ms" } as CSSProperties}>
               <span className="h-2.5 w-2.5 rounded-full bg-[#D69A17]" />
               Software
               <span>•</span>
@@ -218,18 +223,18 @@ export default function Home() {
               Growth
             </div>
 
-            <h1 className="mt-7 max-w-[650px] text-[44px] font-black leading-[1.04] tracking-[-0.03em] text-[#07142B] sm:text-[58px] lg:text-[62px]">
+            <h1 className="hero-sequence mt-7 max-w-[650px] text-[44px] font-black leading-[1.04] tracking-[-0.03em] text-[#07142B] sm:text-[58px] lg:text-[62px]" style={{ "--hero-delay": "220ms" } as CSSProperties}>
               We Build Software, Apps, Websites &{" "}
               <span className="text-[#C99317]">Growth Systems</span>
             </h1>
 
-            <p className="mt-5 max-w-[570px] text-lg font-medium leading-8 text-slate-600">
+            <p className="hero-sequence mt-5 max-w-[570px] text-lg font-medium leading-8 text-slate-600" style={{ "--hero-delay": "360ms" } as CSSProperties}>
               We create innovative digital solutions that help businesses automate,
               scale, and grow in the digital era.
             </p>
 
-            <div className="mt-7 flex flex-col gap-4 sm:flex-row">
-              <a className="primary-btn" href="#services">
+            <div className="hero-sequence mt-7 flex flex-col gap-4 sm:flex-row" style={{ "--hero-delay": "500ms" } as CSSProperties}>
+              <a className="primary-btn magnetic-btn" data-magnetic href="#services">
                 Explore Our Services
                 <ArrowUpRight className="h-5 w-5" />
               </a>
@@ -239,7 +244,7 @@ export default function Home() {
               </a>
             </div>
 
-            <div className="mt-8">
+            <div className="hero-sequence mt-8" style={{ "--hero-delay": "650ms" } as CSSProperties}>
               <p className="text-xs font-black uppercase tracking-wider text-[#0A3674]">
                 Trusted by businesses worldwide
               </p>
@@ -253,7 +258,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="hero-visual relative min-h-[460px]">
+          <div className="hero-sequence hero-visual relative min-h-[460px]" data-hero-visual style={{ "--hero-delay": "780ms" } as CSSProperties}>
             <TechOrbit />
             <div className="wall-logo">
               <Image
@@ -305,13 +310,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative z-10 mx-auto -mt-1 max-w-[1460px] rounded-2xl bg-white px-5 py-6 shadow-[0_22px_70px_rgba(15,23,42,0.12)]" id="services">
+      <section className="relative z-10 mx-auto -mt-1 max-w-[1460px] rounded-2xl bg-white px-5 py-6 shadow-[0_22px_70px_rgba(15,23,42,0.12)]" data-reveal id="services">
         <p className="mb-5 text-center text-xs font-black uppercase tracking-wider text-[#0A3674]">
           Our Services
         </p>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
-          {services.map((service) => (
-            <article className={`service-card tone-${service.tone}`} key={service.title}>
+          {services.map((service, index) => (
+            <article className={`service-card tone-${service.tone}`} data-reveal key={service.title} style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}>
               <div className="service-icon">
                 <service.icon className="h-8 w-8" />
               </div>
@@ -325,7 +330,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto mt-5 max-w-[1460px] px-6 lg:px-10">
+      <section className="mx-auto mt-5 max-w-[1460px] px-6 lg:px-10" data-reveal>
         <div className="stats-bar grid overflow-hidden rounded-xl bg-[#031A45] text-white shadow-[0_20px_60px_rgba(3,26,69,0.18)] sm:grid-cols-2 lg:grid-cols-5">
           {stats.map((stat) => (
             <div className="stat-item" key={stat.label}>
@@ -333,7 +338,7 @@ export default function Home() {
                 <stat.icon className="h-8 w-8" />
               </span>
               <div>
-                <strong>{stat.value}</strong>
+                <strong data-count={stat.value.replace(/\D/g, "")} data-count-display={stat.value} data-suffix={stat.value.replace(/\d/g, "")}>0{stat.value.replace(/\d/g, "")}</strong>
                 <p>{stat.label}</p>
               </div>
             </div>
@@ -341,11 +346,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1460px] px-6 py-8 lg:px-10">
+      <section className="mx-auto max-w-[1460px] px-6 py-8 lg:px-10" data-reveal>
         <SectionHeader title="Our Recent Projects" action="View All Projects" />
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {projects.map((project) => (
-            <article className="project-card" key={project.title}>
+          {projects.map((project, index) => (
+            <article className="project-card" data-reveal key={project.title} style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}>
               <ProjectVisual type={project.visual} />
               <div className="p-5">
                 <p className="text-xs font-black uppercase text-[#0A5BD7]">
@@ -368,13 +373,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1460px] px-6 pb-8 lg:px-10">
+      <section className="mx-auto max-w-[1460px] px-6 pb-8 lg:px-10" data-reveal>
         <p className="mb-5 text-center text-xs font-black uppercase tracking-wider text-[#0A3674]">
           Technologies We Use
         </p>
         <div className="tech-strip grid grid-cols-2 gap-4 rounded-2xl bg-white p-6 shadow-[0_18px_55px_rgba(15,23,42,0.08)] sm:grid-cols-4 lg:grid-cols-12">
-          {technologies.map((tech) => (
-            <div className="tech-item" key={tech}>
+          {technologies.map((tech, index) => (
+            <div className="tech-item" data-reveal key={tech} style={{ "--reveal-delay": `${index * 35}ms` } as CSSProperties}>
               <Database className="h-8 w-8" />
               <span>{tech}</span>
             </div>
@@ -382,14 +387,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1460px] px-6 pb-8 lg:px-10">
+      <section className="mx-auto max-w-[1460px] px-6 pb-8 lg:px-10" data-reveal>
         <div className="testimonial-band">
           <p className="mb-6 text-center text-xs font-black uppercase tracking-wider">
             What Our Clients Say
           </p>
-          <div className="grid gap-5 lg:grid-cols-3">
-            {testimonials.map((item) => (
-              <article className="testimonial-card" key={item.name}>
+          <div className="testimonial-track">
+            {[...testimonials, ...testimonials].map((item, index) => (
+              <article className="testimonial-card" key={`${item.name}-${index}`}>
                 <div className="avatar">{item.name.charAt(0)}</div>
                 <p>{item.quote}</p>
                 <strong>{item.name}</strong>
@@ -401,11 +406,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1460px] px-6 pb-10 lg:px-10">
+      <section className="mx-auto max-w-[1460px] px-6 pb-10 lg:px-10" data-reveal>
         <SectionHeader title="From Our Blog" action="View All Articles" />
         <div className="grid gap-6 lg:grid-cols-3">
-          {blogPosts.map((post) => (
-            <article className="blog-card" key={post.title}>
+          {blogPosts.map((post, index) => (
+            <article className="blog-card" data-reveal key={post.title} style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}>
               <div className="blog-visual">
                 <post.icon className="h-16 w-16" />
               </div>
@@ -424,7 +429,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="mx-auto mb-8 max-w-[1460px] px-6 lg:px-10">
+      <footer className="mx-auto mb-8 max-w-[1460px] px-6 lg:px-10" data-reveal>
         <div className="footer-shell">
           <div className="footer-cta">
             <span>
