@@ -402,9 +402,16 @@ export default function Home() {
         <div className="projects-glow" aria-hidden="true" />
         <div className="mx-auto max-w-[1460px]">
           <SectionHeader title="Our Recent Projects" action="View All Projects" />
-        <div className="projects-grid grid gap-6 md:grid-cols-2 xl:grid-cols-5">
-          {projects.map((project, index) => (
-            <article className="project-card" data-reveal key={project.title} style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}>
+        <div className="projects-carousel" aria-label="Recent projects carousel">
+          <div className="projects-grid">
+          {[...projects, ...projects].map((project, index) => (
+            <article
+              aria-hidden={index >= projects.length}
+              className="project-card"
+              data-reveal
+              key={`${project.title}-${index}`}
+              style={{ "--reveal-delay": `${(index % projects.length) * 80}ms` } as CSSProperties}
+            >
               <ProjectVisual image={project.image} title={project.title} type={project.visual} />
               <div className="p-5">
                 <p className="text-xs font-black uppercase text-[#0A5BD7]">
@@ -424,6 +431,7 @@ export default function Home() {
               </div>
             </article>
           ))}
+          </div>
         </div>
         </div>
       </section>

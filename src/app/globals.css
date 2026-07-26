@@ -1835,10 +1835,26 @@ canvas {
   box-shadow: 0 16px 34px rgb(15 23 42 / 8%);
 }
 
-.projects-grid {
+.projects-carousel {
   position: relative;
   z-index: 1;
+  overflow: hidden;
+  padding: 6px 2px 20px;
+  mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+}
+
+.projects-carousel:hover .projects-grid {
+  animation-play-state: paused;
+}
+
+.projects-grid {
+  display: grid;
+  grid-auto-columns: calc((100% - 48px) / 3);
+  grid-auto-flow: column;
+  gap: 24px;
   perspective: 1500px;
+  animation: projects-carousel 30s linear infinite;
+  will-change: transform;
 }
 
 .project-card {
@@ -1851,14 +1867,18 @@ canvas {
     0 24px 68px rgb(15 23 42 / 9%),
     inset 0 1px 0 rgb(255 255 255 / 92%);
   isolation: isolate;
+  color: #07142b;
+  transform: translateZ(0);
 }
 
 .project-card .p-5 {
   min-height: 238px;
+  background: rgb(255 255 255 / 82%);
 }
 
 .project-card h3 {
   min-height: 68px;
+  color: #07142b;
   line-height: 1.18;
 }
 
@@ -2542,6 +2562,16 @@ canvas {
   }
 }
 
+@keyframes projects-carousel {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(calc(-50% - 12px), 0, 0);
+  }
+}
+
 @keyframes tech-strip-sweep {
   0%,
   42% {
@@ -2725,6 +2755,10 @@ canvas {
     left: 0;
   }
 
+  .projects-grid {
+    grid-auto-columns: calc((100% - 24px) / 2);
+  }
+
 }
 
 @media (max-width: 767px) {
@@ -2813,6 +2847,15 @@ canvas {
 
   .about-pill-grid {
     grid-template-columns: 1fr;
+  }
+
+  .projects-grid {
+    grid-auto-columns: 100%;
+    animation-duration: 24s;
+  }
+
+  .projects-carousel {
+    mask-image: none;
   }
 
   .tech-strip {
