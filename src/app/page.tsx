@@ -402,37 +402,41 @@ export default function Home() {
         <div className="projects-glow" aria-hidden="true" />
         <div className="mx-auto max-w-[1460px]">
           <SectionHeader title="Our Recent Projects" action="View All Projects" />
-        <div className="projects-carousel" aria-label="Recent projects carousel">
-          <div className="projects-grid">
-          {[...projects, ...projects].map((project, index) => (
-            <article
-              aria-hidden={index >= projects.length}
-              className="project-card"
-              data-reveal
-              key={`${project.title}-${index}`}
-              style={{ "--reveal-delay": `${(index % projects.length) * 80}ms` } as CSSProperties}
-            >
-              <ProjectVisual image={project.image} title={project.title} type={project.visual} />
-              <div className="p-5">
-                <p className="text-xs font-black uppercase text-[#0A5BD7]">
-                  {project.type}
-                </p>
-                <h3 className="mt-2 text-lg font-black text-[#07142B]">{project.title}</h3>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span className="tag" key={tag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <a className="card-arrow" href="#">
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </div>
-            </article>
-          ))}
+          <div className="projects-carousel" aria-label="Recent projects carousel">
+            <div className="projects-grid">
+              {[...projects, ...projects].map((project, index) => {
+                const isDuplicate = index >= projects.length;
+
+                return (
+                  <article
+                    aria-hidden={isDuplicate}
+                    className="project-card"
+                    data-reveal
+                    key={`${project.title}-${index}`}
+                    style={{ "--reveal-delay": `${(index % projects.length) * 80}ms` } as CSSProperties}
+                  >
+                    <ProjectVisual image={project.image} title={project.title} type={project.visual} />
+                    <div className="p-5">
+                      <p className="text-xs font-black uppercase text-[#0A5BD7]">
+                        {project.type}
+                      </p>
+                      <h3 className="mt-2 text-lg font-black text-[#07142B]">{project.title}</h3>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {project.tags.map((tag) => (
+                          <span className="tag" key={tag}>
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <a className="card-arrow" href="#" tabIndex={isDuplicate ? -1 : undefined}>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
-        </div>
         </div>
       </section>
 
