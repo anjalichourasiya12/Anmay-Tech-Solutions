@@ -91,11 +91,18 @@ export function AnimationRuntime() {
     const revealTargets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     const statTargets = Array.from(document.querySelectorAll<HTMLElement>("[data-count]"));
     const heroVisual = document.querySelector<HTMLElement>("[data-hero-visual]");
+    const cinematicHero = document.querySelector<HTMLElement>("[data-cinematic-hero]");
     const cursorGlow = document.querySelector<HTMLElement>("[data-cursor-glow]");
     const magneticTargets = Array.from(document.querySelectorAll<HTMLElement>("[data-magnetic]"));
 
     const onScroll = () => {
       header?.classList.toggle("is-scrolled", window.scrollY > 16);
+
+      if (cinematicHero) {
+        const rect = cinematicHero.getBoundingClientRect();
+        const travel = Math.min(1, Math.max(0, -rect.top / Math.max(rect.height, 1)));
+        cinematicHero.style.setProperty("--hero-scroll", travel.toFixed(4));
+      }
     };
 
     onScroll();
@@ -167,6 +174,8 @@ export function AnimationRuntime() {
         const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
         heroVisual.style.setProperty("--hero-tilt-x", `${Math.max(-1, Math.min(1, y)) * -3}deg`);
         heroVisual.style.setProperty("--hero-tilt-y", `${Math.max(-1, Math.min(1, x)) * 4}deg`);
+        cinematicHero?.style.setProperty("--hero-pointer-x", `${Math.max(-1, Math.min(1, x))}`);
+        cinematicHero?.style.setProperty("--hero-pointer-y", `${Math.max(-1, Math.min(1, y))}`);
       }
     };
 

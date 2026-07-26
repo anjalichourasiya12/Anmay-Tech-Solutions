@@ -52,9 +52,9 @@ const services = [
     tone: "purple",
   },
   {
-    icon: Bot,
-    title: "AI Chatbot Development",
-    text: "Smart chatbots for better customer engagement.",
+    icon: Laptop,
+    title: "Desktop Application",
+    text: "Secure desktop software for business operations.",
     tone: "orange",
   },
   {
@@ -164,8 +164,8 @@ export default function Home() {
   return (
     <main className="page-shell min-h-svh bg-[#F6F8FC] text-[#07142B]">
       <AnimationRuntime />
-      <header className="site-header sticky top-0 z-50 border-b border-slate-200/80 bg-white/92 shadow-sm backdrop-blur-2xl" data-site-header>
-        <nav className="mx-auto grid h-[82px] max-w-[1500px] grid-cols-[210px_1fr_auto] items-center gap-8 px-6 lg:px-10">
+      <header className="site-header sticky top-0 z-50 px-4 py-2" data-site-header>
+        <nav className="site-nav mx-auto grid h-[68px] max-w-[1480px] grid-cols-[220px_1fr_auto] items-center gap-8 px-5 lg:px-7">
           <a className="header-logo-link flex items-center" href="#">
             <Image
               alt="Anmay Tech Solutions logo"
@@ -178,10 +178,10 @@ export default function Home() {
             />
           </a>
 
-          <div className="hidden items-center justify-center gap-8 text-sm font-bold text-[#07142B] lg:flex">
+          <div className="nav-menu hidden items-center justify-center gap-1 text-sm font-bold text-[#07142B] lg:flex">
             {navItems.map((item) => (
               <a
-                className={`group relative flex items-center gap-1.5 py-8 transition-colors hover:text-[#C99317] ${
+                className={`nav-link group relative flex items-center gap-1.5 transition-colors hover:text-[#C99317] ${
                   item.active ? "text-[#C99317]" : ""
                 }`}
                 href="#"
@@ -198,19 +198,19 @@ export default function Home() {
             ))}
           </div>
 
-          <a
-            className="nav-contact hidden h-[50px] items-center gap-3 rounded-md bg-[#031A45] px-6 text-sm font-bold text-white shadow-[0_16px_34px_rgba(3,26,69,0.22)] transition-transform hover:-translate-y-0.5 md:flex"
-            href="mailto:info@anmaytech.com"
-          >
+          <a className="nav-contact hidden items-center gap-3 md:flex" href="mailto:info@anmaytech.com">
             Contact Us
             <ArrowUpRight className="h-5 w-5" />
           </a>
         </nav>
       </header>
 
-      <section className="relative overflow-hidden bg-white">
+      <section className="cinematic-hero relative overflow-hidden bg-white" data-cinematic-hero>
         <div className="ambient-mesh" aria-hidden="true" />
-        <div className="mx-auto grid min-h-[520px] max-w-[1500px] items-center gap-8 px-6 py-10 lg:grid-cols-[0.9fr_1.1fr] lg:px-10">
+        <div className="hero-depth-plane hero-depth-back" aria-hidden="true" />
+        <div className="hero-depth-plane hero-depth-mid" aria-hidden="true" />
+        <div className="hero-light-sweep" aria-hidden="true" />
+        <div className="mx-auto grid min-h-[calc(100svh-84px)] max-w-[1500px] items-center gap-7 px-6 py-6 lg:grid-cols-[0.86fr_1.14fr] lg:px-10">
           <div className="relative z-10 max-w-[700px]">
             <div className="hero-sequence inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-black uppercase tracking-wide text-[#07142B] shadow-sm" style={{ "--hero-delay": "90ms" } as CSSProperties}>
               <span className="h-2.5 w-2.5 rounded-full bg-[#D69A17]" />
@@ -244,32 +244,23 @@ export default function Home() {
               </a>
             </div>
 
-            <div className="hero-sequence mt-8" style={{ "--hero-delay": "650ms" } as CSSProperties}>
-              <p className="text-xs font-black uppercase tracking-wider text-[#0A3674]">
-                Trusted by businesses worldwide
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-7 text-xl font-semibold text-slate-600">
-                <span>Google</span>
-                <span className="text-[#D69A17]">aws</span>
-                <span>Microsoft</span>
-                <span>Meta</span>
-                <span>stripe</span>
-              </div>
-            </div>
           </div>
 
-          <div className="hero-sequence hero-visual relative min-h-[460px]" data-hero-visual style={{ "--hero-delay": "780ms" } as CSSProperties}>
+          <div className="hero-sequence hero-visual relative min-h-[500px]" data-hero-visual style={{ "--hero-delay": "650ms" } as CSSProperties}>
             <TechOrbit />
-            <div className="wall-logo">
-              <Image
-                alt="Anmay wall logo"
-                className="h-24 w-24 object-contain"
-                height={192}
-                src="/anmay-logo.png"
-                width={192}
-              />
-              <p>ANMAY</p>
-              <span>Tech Solutions</span>
+            <div className="hero-product-glow" aria-hidden="true" />
+            <div className="hero-floating-card hero-floating-card-one" aria-hidden="true">
+              <span>AI</span>
+              Workflow Engine
+            </div>
+            <div className="hero-floating-card hero-floating-card-two" aria-hidden="true">
+              <span>99%</span>
+              Launch Ready
+            </div>
+            <div className="hero-action-dock" aria-hidden="true">
+              <span>build</span>
+              <span>automate</span>
+              <span>scale</span>
             </div>
             <div className="plant" />
             <div className="cup" />
@@ -289,6 +280,11 @@ export default function Home() {
                   Delivering Solutions
                   <span>That Drive Real Impact</span>
                 </h2>
+                <div className="screen-wave" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
                 <div className="screen-grid">
                   {[
                     ["Web", "Development"],
