@@ -31,3 +31,29 @@ npm run build
 - Tailwind CSS
 - ESLint with `eslint-config-next`
 - System font stack for network-independent builds
+
+
+
+npm install --legacy-peer-deps
+
+export NODE_OPTIONS=--openssl-legacy-provider
+rm -rf .next
+npm run build
+
+pm2 start npm --name anmay-next -- run start -- --port 8888
+
+pm2 save
+
+pm2 startup
+
+pm2 delete anmay-next || true
+pm2 start npm --name anmay-next -- run start -- --port 8888
+pm2 save
+
+# Verify local HTML output
+curl http://127.0.0.1:8888
+
+/usr/local/lsws/bin/lswsctrl restart
+
+
+
