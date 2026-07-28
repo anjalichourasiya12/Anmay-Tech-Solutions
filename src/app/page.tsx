@@ -1,14 +1,19 @@
 import {
   ArrowUpRight,
   Bot,
-  ChevronDown,
+  CalendarDays,
+  Clock3,
   Cloud,
   Code2,
   Gauge,
   Headphones,
   Laptop,
+  Mail,
   Megaphone,
+  MessageCircle,
   MonitorSmartphone,
+  PhoneCall,
+  Quote,
   Rocket,
   ShieldCheck,
   Smartphone,
@@ -17,19 +22,26 @@ import {
   Users,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { AnimationRuntime } from "@/app/components/AnimationRuntime";
+import { SiteHeader } from "@/app/components/SiteHeader";
 import { TechOrbit } from "@/app/components/TechOrbit";
+import { projects as portfolioProjects } from "@/app/projects/project-data";
 
-const navItems = [
-  { label: "Home", active: true },
-  { label: "About Us" },
-  { label: "Services", menu: true },
-  { label: "Solutions", menu: true },
-  { label: "Projects" },
-  { label: "Technologies" },
-  { label: "Blog" },
+const footerNavItems = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Solutions", href: "/#solutions" },
+  { label: "Projects", href: "/projects" },
+  { label: "Technologies", href: "/#technologies" },
+  { label: "Contact Us", href: "/#contact" },
 ];
+const footerProjectItems = portfolioProjects.map((project) => ({
+  label: project.title.split(" - ")[0],
+  href: `/projects/${project.slug}`,
+}));
 
 const services = [
   {
@@ -80,6 +92,7 @@ const stats = [
 
 const projects = [
   {
+    slug: "crm-notification-management-system",
     type: "CRM Solution",
     title: "Smart Customer Relationship & Notification Management System",
     tags: ["Next.js", "NestJS", "MySQL"],
@@ -87,12 +100,15 @@ const projects = [
     image: "/project-crm.png",
   },
   {
+    slug: "multi-game-mobile-application",
     type: "Gaming Platform",
     title: "Multi-Game Mobile Application - Ludo, Sudoku & Casual Gaming Platform",
     tags: ["Laravel", "Next.js", "Flutter", "Firebase", "Dart"],
-    visual: "mobile",
+    visual: "gaming",
+    image: "/project-multi-game.png",
   },
   {
+    slug: "ai-chatbot-assistant",
     type: "AI Automation",
     title: "AI Chatbot Assistant - Intelligent Customer Support & Business Automation Platform",
     tags: ["Python", "AI", "Machine Learning", "Next.js"],
@@ -100,6 +116,7 @@ const projects = [
     image: "/project-ai-chatbot.png",
   },
   {
+    slug: "linkedin-ai-comment-assistant",
     type: "Chrome Extension",
     title: "LinkedIn AI Comment Assistant - Smart Engagement & Job Search Automation",
     tags: ["JavaScript", "AI Integration", "Chrome APIs"],
@@ -107,6 +124,7 @@ const projects = [
     image: "/project-linkedin-ai-comment.png",
   },
   {
+    slug: "ecommerce-mobile-app",
     type: "E-Commerce App",
     title: "E-Commerce Mobile App - Smart Online Shopping & Order Management Platform",
     tags: ["Next.js", "Laravel", "Flutter"],
@@ -116,38 +134,202 @@ const projects = [
 ];
 
 const technologies = [
-  { icon: "R", name: "React" },
-  { icon: "N", name: "Next.js" },
-  { icon: "F", name: "Flutter" },
-  { icon: "JS", name: "Node.js" },
-  { icon: "PY", name: "Python" },
-  { icon: "L", name: "Laravel" },
-  { icon: "AWS", name: "AWS" },
-  { icon: "G", name: "Google Cloud" },
-  { icon: "SQL", name: "MySQL" },
-  { icon: "PG", name: "PostgreSQL" },
-  { icon: "D", name: "Docker" },
-  { icon: "NEST", name: "NestJS" },
+  { fallback: "R", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", name: "React" },
+  { fallback: "N", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", name: "Next.js" },
+  { fallback: "F", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg", name: "Flutter" },
+  { fallback: "JS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", name: "Node.js" },
+  { fallback: "PY", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", name: "Python" },
+  { fallback: "L", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg", name: "Laravel" },
+  { fallback: "AWS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg", name: "AWS" },
+  { fallback: "G", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg", name: "Google Cloud" },
+  { fallback: "SQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", name: "MySQL" },
+  { fallback: "PG", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg", name: "PostgreSQL" },
+  { fallback: "D", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", name: "Docker" },
+  { fallback: "NEST", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg", name: "NestJS" },
+];
+
+const whyChooseItems = [
+  {
+    icon: ShieldCheck,
+    title: "Expertise You Can Trust",
+    text: "Our experienced developers, designers, and technology experts deliver reliable, scalable, and high-quality software solutions tailored to your business needs.",
+  },
+  {
+    icon: Laptop,
+    title: "Custom-Built Solutions",
+    text: "We do not believe in one-size-fits-all. Every project is designed and developed to match your unique goals, workflows, and future growth.",
+  },
+  {
+    icon: Code2,
+    title: "Modern Technologies",
+    text: "We leverage the latest technologies, frameworks, cloud platforms, and AI solutions to build secure, fast, and future-ready applications.",
+  },
+  {
+    icon: Gauge,
+    title: "Quality & Security First",
+    text: "Every solution undergoes rigorous testing and follows industry best practices to ensure performance, security, and reliability.",
+  },
+  {
+    icon: Rocket,
+    title: "Agile Development Process",
+    text: "We maintain transparent communication, provide regular progress updates, and deliver projects efficiently using agile methodologies.",
+  },
+  {
+    icon: Clock3,
+    title: "On-Time Delivery",
+    text: "We respect your deadlines and are committed to delivering projects on schedule without compromising quality.",
+  },
+  {
+    icon: Headphones,
+    title: "End-to-End Support",
+    text: "From planning and development to deployment and ongoing maintenance, we provide complete support throughout your digital journey.",
+  },
+  {
+    icon: Users,
+    title: "Client-Centric Approach",
+    text: "Your success is our priority. We work closely with you to understand your vision and deliver solutions that create real business value.",
+  },
+];
+
+const processSteps = [
+  {
+    icon: Users,
+    title: "Discovery & Requirement Analysis",
+    text: "We understand your business goals, target audience, and project requirements to create a clear development roadmap.",
+  },
+  {
+    icon: CalendarDays,
+    title: "Planning & Strategy",
+    text: "Our team defines the project scope, technology stack, timelines, and milestones to ensure smooth execution.",
+  },
+  {
+    icon: MonitorSmartphone,
+    title: "UI/UX Design",
+    text: "We create intuitive, modern, and user-friendly designs that deliver an engaging digital experience across all devices.",
+  },
+  {
+    icon: Code2,
+    title: "Development",
+    text: "Using the latest technologies and best coding practices, we build secure, scalable, and high-performance applications.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Testing & Quality Assurance",
+    text: "Every feature is thoroughly tested for functionality, performance, security, and compatibility to ensure a flawless product.",
+  },
+  {
+    icon: Cloud,
+    title: "Deployment",
+    text: "After successful testing, we deploy the solution to a live environment with minimal downtime and maximum reliability.",
+  },
+  {
+    icon: Headphones,
+    title: "Maintenance & Support",
+    text: "We provide continuous monitoring, updates, performance optimization, and technical support to keep your software running smoothly.",
+  },
+];
+
+const featuredSolutions = [
+  {
+    icon: Code2,
+    title: "Custom Software Development",
+    text: "Scalable and secure software solutions tailored to streamline business operations and accelerate growth.",
+  },
+  {
+    icon: MonitorSmartphone,
+    title: "Business Websites",
+    text: "Professional, responsive, and SEO-friendly websites designed to strengthen your online presence and generate leads.",
+  },
+  {
+    icon: Smartphone,
+    title: "E-Commerce Solutions",
+    text: "Feature-rich online stores with secure payment gateways, inventory management, and seamless shopping experiences.",
+  },
+  {
+    icon: Laptop,
+    title: "Mobile Applications",
+    text: "Native and cross-platform Android and iOS applications built for performance, usability, and scalability.",
+  },
+  {
+    icon: Bot,
+    title: "AI Chatbots & Automation",
+    text: "Intelligent AI-powered chatbots and workflow automation solutions that enhance customer engagement and improve productivity.",
+  },
+  {
+    icon: Users,
+    title: "CRM Solutions",
+    text: "Centralized customer relationship management systems to manage leads, sales, customer interactions, and business growth.",
+  },
+  {
+    icon: Gauge,
+    title: "ERP Systems",
+    text: "Comprehensive enterprise resource planning solutions that integrate finance, HR, inventory, and operations into a single platform.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "School & College Management System",
+    text: "Complete education management software for admissions, attendance, fees, examinations, communication, and reporting.",
+  },
+  {
+    icon: CalendarDays,
+    title: "HR & Payroll Management",
+    text: "Smart HR solutions for employee management, attendance tracking, leave management, and payroll processing.",
+  },
+  {
+    icon: Cloud,
+    title: "Cloud & DevOps Solutions",
+    text: "Reliable cloud infrastructure, deployment automation, monitoring, and scalable hosting solutions for modern applications.",
+  },
+];
+
+const caseStudies = [
+  {
+    icon: Smartphone,
+    title: "Digital Transformation for a Retail Business",
+    text: "Developed a custom e-commerce platform that streamlined inventory management, online sales, and customer engagement, resulting in improved operational efficiency and increased revenue.",
+    result: "Retail Growth",
+  },
+  {
+    icon: Bot,
+    title: "AI-Powered Customer Support",
+    text: "Implemented an intelligent AI chatbot to automate customer queries, reduce response time, and provide 24/7 support, significantly enhancing customer satisfaction.",
+    result: "24/7 Support",
+  },
+  {
+    icon: Gauge,
+    title: "Business Process Automation",
+    text: "Built a custom ERP solution that integrated finance, HR, inventory, and reporting into a single platform, helping the client reduce manual work and improve productivity.",
+    result: "Less Manual Work",
+  },
+  {
+    icon: MonitorSmartphone,
+    title: "Mobile App for Service Management",
+    text: "Designed and developed a cross-platform mobile application that enabled customers to book services, track requests, and receive real-time notifications.",
+    result: "Real-Time Service",
+  },
 ];
 
 const testimonials = [
   {
     quote:
-      "Anmay Tech Solutions delivered a powerful platform that transformed our business. Their team is professional and highly skilled.",
-    name: "Rohit Sharma",
-    role: "CEO, FinEdge Solutions",
+      "Anmay Tech Solutions exceeded our expectations with a professional website and seamless development process. Their team was responsive, reliable, and delivered on time.",
+    name: "Business Owner",
+    role: "Website Development Client",
+    metric: "Delivered on time",
   },
   {
     quote:
-      "Excellent communication, on-time delivery, and amazing support throughout the project. Highly recommended.",
-    name: "Priya Mehta",
-    role: "Founder, HealthPlus",
+      "The AI automation solution helped us improve customer support and save valuable time. Highly recommended!",
+    name: "Startup Founder",
+    role: "AI Automation Client",
+    metric: "Faster support",
   },
   {
     quote:
-      "They understood our requirements perfectly and built a solution that exceeded our expectations.",
-    name: "Amit Verma",
-    role: "CTO, LogiStack",
+      "Their technical expertise and commitment to quality made our software project a success. We look forward to working with them again.",
+    name: "Operations Manager",
+    role: "Software Development Client",
+    metric: "Quality delivery",
   },
 ];
 
@@ -155,17 +337,65 @@ const blogPosts = [
   {
     category: "AI Automation",
     title: "How AI Automation is Transforming Businesses in 2024",
+    excerpt:
+      "Practical ways intelligent workflows reduce manual work, speed up teams, and create better customer experiences.",
+    date: "May 15, 2024",
+    readTime: "5 min read",
+    accent: "blue",
     icon: Bot,
   },
   {
     category: "Web Development",
     title: "Top 10 Web Development Trends to Watch",
+    excerpt:
+      "A sharp look at fast frontends, design systems, performance patterns, and the tools shaping modern web products.",
+    date: "May 22, 2024",
+    readTime: "7 min read",
+    accent: "gold",
     icon: Code2,
   },
   {
     category: "Cloud Computing",
     title: "Why Cloud Solutions are Essential for Startups",
+    excerpt:
+      "How scalable cloud architecture helps young companies launch faster, spend smarter, and stay reliable.",
+    date: "June 04, 2024",
+    readTime: "6 min read",
+    accent: "cyan",
     icon: Cloud,
+  },
+];
+
+const faqs = [
+  {
+    question: "What services does Anmay Tech Solutions provide?",
+    answer:
+      "We offer web development, mobile app development, custom software, AI solutions, cloud services, UI/UX design, and business automation.",
+  },
+  {
+    question: "Do you develop custom software?",
+    answer:
+      "Yes. Every solution is designed and developed according to your unique business requirements.",
+  },
+  {
+    question: "Which technologies do you use?",
+    answer:
+      "We work with modern technologies including React, Next.js, Laravel, Spring Boot, Node.js, Flutter, Java, Python, PHP, MySQL, MongoDB, AWS, and AI frameworks.",
+  },
+  {
+    question: "How long does a project take?",
+    answer:
+      "Project timelines vary depending on complexity, features, and requirements. We provide a detailed schedule after the project analysis.",
+  },
+  {
+    question: "Do you provide maintenance and support?",
+    answer:
+      "Yes. We offer ongoing maintenance, updates, security monitoring, and technical support after deployment.",
+  },
+  {
+    question: "How can I start a project?",
+    answer:
+      "Simply contact us through our website, email, or phone. Our team will schedule a consultation to understand your requirements and provide a tailored solution.",
   },
 ];
 
@@ -173,46 +403,7 @@ export default function Home() {
   return (
     <main className="page-shell min-h-svh bg-[#F6F8FC] text-[#07142B]">
       <AnimationRuntime />
-      <header className="site-header sticky top-0 z-50 px-4 py-2" data-site-header>
-        <nav className="site-nav mx-auto grid h-[68px] max-w-[1480px] grid-cols-[220px_1fr_auto] items-center gap-8 px-5 lg:px-7">
-          <a className="header-logo-link flex items-center" href="#">
-            <Image
-              alt="Anmay Tech Solutions logo"
-              className="header-logo h-auto w-[190px] object-contain object-left"
-              height={412}
-              unoptimized
-              priority
-              src="/anmay-header-logo-premium.png"
-              width={1566}
-            />
-          </a>
-
-          <div className="nav-menu hidden items-center justify-center gap-1 text-sm font-bold text-[#07142B] lg:flex">
-            {navItems.map((item) => (
-              <a
-                className={`nav-link group relative flex items-center gap-1.5 transition-colors hover:text-[#C99317] ${
-                  item.active ? "text-[#C99317]" : ""
-                }`}
-                href="#"
-                key={item.label}
-              >
-                {item.label}
-                {item.menu ? <ChevronDown className="h-4 w-4" /> : null}
-                <span
-                  className={`absolute bottom-4 left-0 h-0.5 rounded-full bg-[#C99317] transition-all duration-300 ${
-                    item.active ? "w-full" : "w-0 group-hover:w-full"
-                  }`}
-                />
-              </a>
-            ))}
-          </div>
-
-          <a className="nav-contact hidden items-center gap-3 md:flex" href="mailto:info@anmaytech.com">
-            Contact Us
-            <ArrowUpRight className="h-5 w-5" />
-          </a>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <section className="cinematic-hero relative overflow-hidden bg-white" data-cinematic-hero>
         <div className="ambient-mesh" aria-hidden="true" />
@@ -247,7 +438,7 @@ export default function Home() {
                 Explore Our Services
                 <ArrowUpRight className="h-5 w-5" />
               </a>
-              <a className="secondary-btn" href="mailto:info@anmaytech.com">
+              <a className="secondary-btn" href="#contact">
                 Get Free Consultation
                 <Headphones className="h-5 w-5" />
               </a>
@@ -321,6 +512,26 @@ export default function Home() {
           <div className="about-title" data-reveal>
             <p>About Anmay Tech Solutions</p>
             <h2>Technology partners for scalable digital transformation.</h2>
+            <div className="about-visual-stage" aria-hidden="true">
+              <div className="about-visual-grid" />
+              <div className="about-visual-plate about-visual-plate-one" />
+              <div className="about-visual-plate about-visual-plate-two" />
+              <Image
+                alt=""
+                className="about-visual-image"
+                height={1024}
+                src="/about-anmay-tech.png"
+                width={1536}
+              />
+              <div className="about-visual-chip about-visual-chip-one">
+                <span />
+                Cloud Ready
+              </div>
+              <div className="about-visual-chip about-visual-chip-two">
+                <span />
+                Secure Scale
+              </div>
+            </div>
           </div>
           <div className="about-content" data-reveal>
             <p>
@@ -398,10 +609,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="projects-section relative overflow-hidden px-6 py-12 lg:px-10" data-reveal>
+      <section className="projects-section relative overflow-hidden px-6 py-12 lg:px-10" data-reveal id="projects">
         <div className="projects-glow" aria-hidden="true" />
         <div className="mx-auto max-w-[1460px]">
-          <SectionHeader title="Our Recent Projects" action="View All Projects" />
+          <SectionHeader title="Our Recent Projects" action="View All Projects" href="/projects" />
           <div className="projects-carousel" aria-label="Recent projects carousel">
             <div className="projects-grid">
               {[...projects, ...projects].map((project, index) => {
@@ -410,7 +621,7 @@ export default function Home() {
                 return (
                   <article
                     aria-hidden={isDuplicate}
-                    className="project-card"
+                    className={`project-card ${isDuplicate ? "project-card-duplicate" : ""}`}
                     data-reveal
                     key={`${project.title}-${index}`}
                     style={{ "--reveal-delay": `${(index % projects.length) * 80}ms` } as CSSProperties}
@@ -428,9 +639,9 @@ export default function Home() {
                           </span>
                         ))}
                       </div>
-                      <a className="card-arrow" href="#" tabIndex={isDuplicate ? -1 : undefined}>
+                      <Link className="card-arrow" href={`/projects/${project.slug}`} tabIndex={isDuplicate ? -1 : undefined}>
                         <ArrowUpRight className="h-4 w-4" />
-                      </a>
+                      </Link>
                     </div>
                   </article>
                 );
@@ -440,7 +651,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="tech-section relative overflow-hidden px-6 py-10 lg:px-10" data-reveal>
+      <section className="tech-section relative overflow-hidden px-6 py-10 lg:px-10" data-reveal id="technologies">
         <div className="tech-glow" aria-hidden="true" />
         <div className="mx-auto max-w-[1460px]">
           <div className="tech-heading">
@@ -455,7 +666,17 @@ export default function Home() {
                 key={tech.name}
                 style={{ "--reveal-delay": `${index * 35}ms` } as CSSProperties}
               >
-                <strong aria-hidden="true">{tech.icon}</strong>
+                <strong aria-hidden="true">
+                  <Image
+                    alt=""
+                    height={28}
+                    loading="lazy"
+                    src={tech.logo}
+                    unoptimized
+                    width={28}
+                  />
+                  <small>{tech.fallback}</small>
+                </strong>
                 <span>{tech.name}</span>
               </div>
             ))}
@@ -463,45 +684,348 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1460px] px-6 pb-8 lg:px-10" data-reveal>
-        <div className="testimonial-band">
-          <p className="mb-6 text-center text-xs font-black uppercase tracking-wider">
-            What Our Clients Say
-          </p>
-          <div className="testimonial-track">
-            {[...testimonials, ...testimonials].map((item, index) => (
-              <article className="testimonial-card" key={`${item.name}-${index}`}>
-                <div className="avatar">{item.name.charAt(0)}</div>
-                <p>{item.quote}</p>
-                <strong>{item.name}</strong>
-                <span>{item.role}</span>
-                <div className="stars">★★★★★</div>
+      <section className="choose-section relative overflow-hidden px-6 py-12 lg:px-10" data-reveal>
+        <div className="choose-glow" aria-hidden="true" />
+        <div className="mx-auto max-w-[1460px]">
+          <div className="choose-heading">
+            <p>Why Choose Us</p>
+            <h2>Why Choose Anmay Tech Solutions</h2>
+          </div>
+          <div className="choose-grid">
+            {whyChooseItems.map((item, index) => (
+              <article
+                className="choose-card"
+                data-reveal
+                key={item.title}
+                style={{ "--reveal-delay": `${index * 55}ms`, "--choose-index": index } as CSSProperties}
+              >
+                <div className="choose-card-depth" aria-hidden="true" />
+                <span className="choose-icon">
+                  <item.icon className="h-6 w-6" />
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1460px] px-6 pb-10 lg:px-10" data-reveal>
-        <SectionHeader title="From Our Blog" action="View All Articles" />
-        <div className="grid gap-6 lg:grid-cols-3">
-          {blogPosts.map((post, index) => (
-            <article className="blog-card" data-reveal key={post.title} style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}>
-              <div className="blog-visual">
-                <post.icon className="h-16 w-16" />
+      <section className="process-section relative overflow-hidden px-6 py-12 lg:px-10" data-reveal>
+        <div className="process-glow" aria-hidden="true" />
+        <div className="mx-auto max-w-[1460px]">
+          <div className="process-heading">
+            <p>Our Development Process</p>
+            <h2>From idea to launch, every step is engineered with clarity.</h2>
+          </div>
+          <div className="process-shell">
+            <div className="process-rail" aria-hidden="true" />
+            <div className="process-grid">
+              {processSteps.map((step, index) => (
+                <article
+                  className="process-card"
+                  data-reveal
+                  key={step.title}
+                  style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}
+                >
+                  <div className="process-card-shine" aria-hidden="true" />
+                  <div className="process-topline">
+                    <span className="process-number">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="process-icon">
+                      <step.icon className="h-5 w-5" />
+                    </span>
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="solutions-section relative overflow-hidden px-6 py-12 lg:px-10" data-reveal id="solutions">
+        <div className="solutions-glow" aria-hidden="true" />
+        <div className="mx-auto max-w-[1460px]">
+          <div className="solutions-heading">
+            <p>Featured Solutions & Products</p>
+            <h2>Ready-to-scale products shaped around your business model.</h2>
+          </div>
+          <div className="solutions-showcase">
+            <div className="solutions-orbit-panel" data-reveal>
+              <div className="solutions-orbit-grid" aria-hidden="true" />
+              <div className="solutions-console">
+                <span>Product Suite</span>
+                <strong>10+</strong>
+                <p>Digital systems for operations, sales, automation, commerce, and cloud growth.</p>
               </div>
-              <div className="p-5">
-                <p className="text-xs font-black uppercase text-[#0A5BD7]">{post.category}</p>
-                <h3 className="mt-2 text-lg font-black text-[#07142B]">{post.title}</h3>
-                <p className="mt-3 text-xs font-semibold text-slate-500">
-                  May 15, 2024 • 5 min read
-                </p>
-                <a className="mt-4 inline-flex items-center gap-2 text-sm font-black text-[#0A3674]" href="#">
-                  Read More <ArrowUpRight className="h-4 w-4" />
+              <div className="solutions-ring" aria-hidden="true">
+                {featuredSolutions.slice(0, 6).map((solution, index) => (
+                  <span
+                    className={`solutions-ring-node solutions-ring-node-${index + 1}`}
+                    key={solution.title}
+                  >
+                    <solution.icon className="h-4 w-4" />
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="solutions-stack">
+              {featuredSolutions.map((solution, index) => (
+                <article
+                  className="solution-tile"
+                  data-reveal
+                  key={solution.title}
+                  style={{ "--reveal-delay": `${index * 45}ms`, "--solution-index": index } as CSSProperties}
+                >
+                  <span className="solution-index">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="solution-icon">
+                    <solution.icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3>{solution.title}</h3>
+                    <p>{solution.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="case-section relative overflow-hidden px-6 py-12 lg:px-10" data-reveal>
+        <div className="case-glow" aria-hidden="true" />
+        <div className="mx-auto max-w-[1460px]">
+          <div className="case-heading">
+            <p>Case Studies</p>
+            <h2>Real business outcomes shaped through focused engineering.</h2>
+          </div>
+          <div className="case-board">
+            <div className="case-impact-panel" data-reveal>
+              <div className="case-impact-grid" aria-hidden="true" />
+              <span>Selected Work</span>
+              <strong>4</strong>
+              <p>Transformation stories across commerce, AI support, ERP automation, and mobile service delivery.</p>
+              <div className="case-impact-metrics" aria-hidden="true">
+                <span>Automate</span>
+                <span>Scale</span>
+                <span>Support</span>
+              </div>
+            </div>
+
+            <div className="case-stack">
+              {caseStudies.map((study, index) => (
+                <article
+                  className="case-card"
+                  data-reveal
+                  key={study.title}
+                  style={{ "--reveal-delay": `${index * 80}ms`, "--case-index": index } as CSSProperties}
+                >
+                  <div className="case-card-sheen" aria-hidden="true" />
+                  <div className="case-card-topline">
+                    <span className="case-number">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="case-icon">
+                      <study.icon className="h-5 w-5" />
+                    </span>
+                  </div>
+                  <h3>{study.title}</h3>
+                  <p>{study.text}</p>
+                  <div className="case-result">
+                    <Rocket className="h-4 w-4" />
+                    {study.result}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="testimonial-section mx-auto max-w-[1460px] px-6 pb-8 lg:px-10" data-reveal>
+        <div className="testimonial-band">
+          <div className="testimonial-heading">
+            <span>Client Testimonials</span>
+            <h2>Trusted by teams building better digital systems.</h2>
+          </div>
+          <div className="testimonial-showcase">
+            {testimonials.map((item, index) => (
+              <article
+                className="testimonial-card"
+                data-reveal
+                key={item.name}
+                style={{ "--reveal-delay": `${index * 90}ms`, "--card-index": index } as CSSProperties}
+              >
+                <div className="testimonial-card-glow" aria-hidden="true" />
+                <Quote aria-hidden="true" className="testimonial-quote-icon h-12 w-12" />
+                <p>{item.quote}</p>
+                <div className="testimonial-bottom">
+                  <div className="testimonial-person">
+                    <div className="avatar">{item.name.charAt(0)}</div>
+                    <div>
+                      <strong>{item.name}</strong>
+                      <span>{item.role}</span>
+                    </div>
+                  </div>
+                  <div className="testimonial-metric">{item.metric}</div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* <section className="blog-section mx-auto max-w-[1460px] px-6 pb-10 lg:px-10" data-reveal id="blog">
+        <div className="blog-shell">
+          <div className="blog-glow" aria-hidden="true" />
+          <SectionHeader title="From Our Blog" action="View All Articles" />
+          <div className="blog-grid grid gap-6 lg:grid-cols-3">
+            {blogPosts.map((post, index) => (
+              <article
+                className={`blog-card blog-tone-${post.accent}`}
+                data-reveal
+                key={post.title}
+                style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}
+              >
+                <div className="blog-visual">
+                  <div className="blog-visual-grid" aria-hidden="true" />
+                  <div className="blog-visual-orbit" aria-hidden="true" />
+                  <post.icon className="h-16 w-16" />
+                </div>
+                <div className="p-5">
+                  <p className="blog-category">{post.category}</p>
+                  <h3 className="mt-2 text-lg font-black text-[#07142B]">{post.title}</h3>
+                  <p className="blog-excerpt">{post.excerpt}</p>
+                  <div className="blog-meta">
+                    <span>
+                      <CalendarDays className="h-3.5 w-3.5" />
+                      {post.date}
+                    </span>
+                    <span>
+                      <Clock3 className="h-3.5 w-3.5" />
+                      {post.readTime}
+                    </span>
+                  </div>
+                  <a className="blog-link" href="#">
+                    Read More
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section> */}
+
+      <section className="faq-section relative overflow-hidden px-6 py-12 lg:px-10" data-reveal>
+        <div className="faq-glow" aria-hidden="true" />
+        <div className="mx-auto max-w-[1460px]">
+          <div className="faq-shell">
+            <div className="faq-intro" data-reveal>
+              <div className="faq-intro-grid" aria-hidden="true" />
+              <span>Frequently Asked Questions</span>
+              <h2>Clear answers before we start building.</h2>
+              <p>
+                A quick guide to our services, process, technologies, timelines, and support.
+              </p>
+              <div className="faq-help-card" aria-hidden="true">
+                <Headphones className="h-6 w-6" />
+                <strong>Need more clarity?</strong>
+                <span>Schedule a consultation</span>
+              </div>
+            </div>
+
+            <div className="faq-list">
+              {faqs.map((faq, index) => (
+                <article
+                  className="faq-item"
+                  data-reveal
+                  key={faq.question}
+                  style={{ "--reveal-delay": `${index * 65}ms`, "--faq-index": index } as CSSProperties}
+                >
+                  <span className="faq-number">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{faq.question}</h3>
+                    <p>{faq.answer}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-cta-section relative overflow-hidden px-6 py-12 lg:px-10" data-reveal id="contact">
+        <div className="contact-cta-glow" aria-hidden="true" />
+        <div className="mx-auto max-w-[1460px]">
+          <div className="contact-cta-shell">
+            <div className="contact-cta-copy" data-reveal>
+              <p>Call to Action</p>
+              <h2>Let&apos;s Build Something Amazing Together</h2>
+              <span>
+                Ready to transform your ideas into powerful digital solutions? Whether you&apos;re a startup, growing business, or enterprise, <strong>Anmay Tech Solutions</strong> is here to help you innovate, scale, and succeed.
+              </span>
+              <strong>
+                Let&apos;s discuss your project and create technology that drives real business growth.
+              </strong>
+              <div className="contact-direct-list" aria-label="Direct contact options">
+                <a href="https://wa.me/918305546538" target="_blank" rel="noreferrer">
+                  <MessageCircle className="h-5 w-5" />
+                  <span>
+                    WhatsApp
+                    <strong>+91 83055 46538</strong>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a href="tel:+918305546538">
+                  <PhoneCall className="h-5 w-5" />
+                  <span>
+                    Call
+                    <strong>+91 83055 46538</strong>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a href="mailto:anmaytechsolutions@gmail.com">
+                  <Mail className="h-5 w-5" />
+                  <span>
+                    Email
+                    <strong>anmaytechsolutions@gmail.com</strong>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
-            </article>
-          ))}
+              <div className="contact-cta-actions">
+                <a className="contact-cta-primary" href="https://wa.me/918305546538" target="_blank" rel="noreferrer">
+                  Get Started Today
+                  <ArrowUpRight className="h-5 w-5" />
+                </a>
+                <a href="mailto:anmaytechsolutions@gmail.com?subject=Free Consultation Request">
+                  Request a Free Consultation
+                </a>
+                <a href="mailto:anmaytechsolutions@gmail.com?subject=Custom Quote Request">
+                  Get a Custom Quote
+                </a>
+                <a href="mailto:anmaytechsolutions@gmail.com?subject=Contact Anmay Tech Solutions Team">
+                  Contact Our Team
+                </a>
+              </div>
+            </div>
+
+            <div className="contact-cta-visual" data-reveal>
+              <div className="contact-cta-grid" aria-hidden="true" />
+              <div className="contact-cta-orbit" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+              <div className="contact-cta-console">
+                <Rocket className="h-9 w-9" />
+                <span>Project Launch</span>
+                <strong>Ready</strong>
+                <p>Consultation, strategy, quote, and roadmap aligned for your next digital product.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -514,14 +1038,13 @@ export default function Home() {
             <div>
               <h2>Ready to Start Your Next Project?</h2>
               <p>Let’s build something amazing together.</p>
-              <a href="mailto:info@anmaytech.com">
+              <a href="#contact">
                 Get Free Consultation <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </div>
-          <FooterColumn title="Company" items={["About Us", "Our Team", "Careers", "Contact Us"]} />
-          <FooterColumn title="Services" items={["Web Development", "Mobile Apps", "AI Automation", "Cloud Solutions", "Digital Marketing"]} />
-          <FooterColumn title="Solutions" items={["Startup Solutions", "Enterprise Solutions", "SaaS Development", "DevOps Services"]} />
+          <FooterColumn title="Navigation" items={footerNavItems} />
+          <FooterColumn title="Projects" items={footerProjectItems} />
           <div>
             <Image
               alt="Anmay Tech Solutions"
@@ -541,19 +1064,19 @@ export default function Home() {
   );
 }
 
-function SectionHeader({ title, action }: { title: string; action: string }) {
+function SectionHeader({ title, action, href = "#" }: { title: string; action: string; href?: string }) {
   return (
     <div className="mb-5 flex items-center justify-between">
       <p className="text-center text-xs font-black uppercase tracking-wider text-[#0A3674]">
         {title}
       </p>
-      <a
+      <Link
         className="hidden items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-black text-[#07142B] shadow-sm sm:flex"
-        href="#"
+        href={href}
       >
         {action}
         <ArrowUpRight className="h-4 w-4" />
-      </a>
+      </Link>
     </div>
   );
 }
@@ -589,15 +1112,15 @@ function ProjectVisual({ image, title, type }: { image?: string; title: string; 
   );
 }
 
-function FooterColumn({ title, items }: { title: string; items: string[] }) {
+function FooterColumn({ title, items }: { title: string; items: { label: string; href: string }[] }) {
   return (
-    <div>
+    <div className="footer-link-box">
       <h3 className="text-sm font-black uppercase tracking-wider text-white">{title}</h3>
       <div className="mt-4 space-y-2">
         {items.map((item) => (
-          <a className="block text-sm font-medium text-white/70 hover:text-white" href="#" key={item}>
-            {item}
-          </a>
+          <Link className="block text-sm font-medium text-white/70 hover:text-white" href={item.href} key={item.label}>
+            {item.label}
+          </Link>
         ))}
       </div>
     </div>

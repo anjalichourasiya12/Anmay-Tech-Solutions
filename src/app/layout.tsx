@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.anmaytech.com"),
   title: {
     default: "Anmay Tech Solutions",
     template: "%s | Anmay Tech Solutions",
   },
-  description: "A modern Next.js application for Anmay Tech Solutions.",
+  description: "Anmay Tech Solutions builds websites, mobile apps, custom software, AI automation, CRM platforms, cloud solutions, and digital growth systems.",
   keywords: [
     "Software Development Company",
     "AI Automation",

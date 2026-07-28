@@ -9,6 +9,7 @@ const LOADER_DURATION_MS = 4400;
 const HOLD_AT_COMPLETE_MS = 500;
 const REVEAL_DURATION_MS = 520;
 const EXIT_DURATION_MS = 660;
+const LOADER_SEEN_STORAGE_KEY = "anmay-tech-loader-seen";
 
 const loaderStages = [
   { at: 0, label: "Initializing Experience", message: "Initializing Experience..." },
@@ -20,7 +21,7 @@ const loaderStages = [
 
 export function AnimationRuntime() {
   const [progress, setProgress] = useState(0);
-  const [loaderPhase, setLoaderPhase] = useState<LoaderPhase>("playing");
+  const [loaderPhase, setLoaderPhase] = useState<LoaderPhase>("hidden");
 
   useEffect(() => {
     [
@@ -31,6 +32,21 @@ export function AnimationRuntime() {
       const image = new window.Image();
       image.src = src;
     });
+  }, []);
+
+  useEffect(() => {
+    let showLoaderTimer = 0;
+
+    try {
+      if (window.localStorage.getItem(LOADER_SEEN_STORAGE_KEY) !== "true") {
+        window.localStorage.setItem(LOADER_SEEN_STORAGE_KEY, "true");
+        showLoaderTimer = window.setTimeout(() => setLoaderPhase("playing"), 0);
+      }
+    } catch {
+      showLoaderTimer = window.setTimeout(() => setLoaderPhase("playing"), 0);
+    }
+
+    return () => window.clearTimeout(showLoaderTimer);
   }, []);
 
   useEffect(() => {
@@ -51,11 +67,13 @@ export function AnimationRuntime() {
   }, [loaderPhase]);
 
   useEffect(() => {
+    if (loaderPhase !== "playing") {
+      return;
+    }
+
     const start = performance.now();
     let progressTimer = 0;
     let holdTimer = 0;
-    let revealTimer = 0;
-    let exitTimer = 0;
 
     progressTimer = window.setInterval(() => {
       const elapsed = performance.now() - start;
@@ -69,10 +87,6 @@ export function AnimationRuntime() {
         window.clearInterval(progressTimer);
         holdTimer = window.setTimeout(() => {
           setLoaderPhase("revealing");
-          revealTimer = window.setTimeout(() => {
-            setLoaderPhase("exiting");
-            exitTimer = window.setTimeout(() => setLoaderPhase("hidden"), EXIT_DURATION_MS);
-          }, REVEAL_DURATION_MS);
         }, HOLD_AT_COMPLETE_MS);
       }
     }, 40);
@@ -80,15 +94,43 @@ export function AnimationRuntime() {
     return () => {
       window.clearInterval(progressTimer);
       window.clearTimeout(holdTimer);
-      window.clearTimeout(revealTimer);
-      window.clearTimeout(exitTimer);
     };
-  }, []);
+  }, [loaderPhase]);
+
+  useEffect(() => {
+    if (loaderPhase !== "revealing") {
+      return;
+    }
+
+    const revealTimer = window.setTimeout(() => {
+      setLoaderPhase("exiting");
+    }, REVEAL_DURATION_MS);
+
+    return () => window.clearTimeout(revealTimer);
+  }, [loaderPhase]);
+
+  useEffect(() => {
+    if (loaderPhase !== "exiting") {
+      return;
+    }
+
+    const exitTimer = window.setTimeout(() => {
+      try {
+        window.localStorage.setItem(LOADER_SEEN_STORAGE_KEY, "true");
+      } catch {
+        // Storage can be unavailable in strict privacy modes; skip persistence there.
+      }
+      setLoaderPhase("hidden");
+    }, EXIT_DURATION_MS);
+
+    return () => window.clearTimeout(exitTimer);
+  }, [loaderPhase]);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const header = document.querySelector<HTMLElement>("[data-site-header]");
     const revealTargets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const sectionTargets = Array.from(document.querySelectorAll<HTMLElement>(".page-shell > section, .page-shell > footer"));
     const statTargets = Array.from(document.querySelectorAll<HTMLElement>("[data-count]"));
     const heroVisual = document.querySelector<HTMLElement>("[data-hero-visual]");
     const cinematicHero = document.querySelector<HTMLElement>("[data-cinematic-hero]");
@@ -103,6 +145,21 @@ export function AnimationRuntime() {
         const travel = Math.min(1, Math.max(0, -rect.top / Math.max(rect.height, 1)));
         cinematicHero.style.setProperty("--hero-scroll", travel.toFixed(4));
       }
+
+      sectionTargets.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const viewportHeight = window.innerHeight || 1;
+        const sectionCenter = rect.top + rect.height / 2;
+        const distanceFromCenter = Math.abs(sectionCenter - viewportHeight / 2);
+        const activeRange = (viewportHeight + rect.height) / 2;
+        const progress = Math.min(1, Math.max(0, 1 - distanceFromCenter / Math.max(activeRange, 1)));
+
+        section.style.setProperty("--section-scroll", progress.toFixed(4));
+        section.style.setProperty("--section-lift", `${((1 - progress) * 18).toFixed(2)}px`);
+        section.style.setProperty("--section-divider-scale", (0.78 + progress * 0.22).toFixed(4));
+        section.style.setProperty("--section-divider-opacity", (0.28 + progress * 0.58).toFixed(4));
+        section.classList.toggle("is-section-active", progress > 0.32);
+      });
     };
 
     onScroll();
@@ -110,6 +167,7 @@ export function AnimationRuntime() {
 
     if (reduceMotion) {
       revealTargets.forEach((target) => target.classList.add("is-visible"));
+      sectionTargets.forEach((target) => target.classList.add("is-section-active"));
       statTargets.forEach((target) => {
         target.textContent = target.dataset.countDisplay ?? target.textContent;
       });
