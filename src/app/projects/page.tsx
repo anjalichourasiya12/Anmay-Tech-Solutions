@@ -10,9 +10,9 @@ import { projects } from "@/app/projects/project-data";
 export const metadata: Metadata = {
   title: "Projects Portfolio",
   description:
-    "Explore Anmay Tech Solutions projects across e-commerce, AI chatbots, Chrome extensions, CRM software, gaming apps, and automation frameworks.",
+    "Explore TechSpiderHunter projects across e-commerce, AI chatbots, Chrome extensions, CRM software, gaming apps, and automation frameworks.",
   keywords: [
-    "Anmay Tech Solutions projects",
+    "TechSpiderHunter projects",
     "software development portfolio",
     "e-commerce mobile app",
     "AI chatbot platform",

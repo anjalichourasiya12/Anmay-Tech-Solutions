@@ -312,7 +312,7 @@ const caseStudies = [
 const testimonials = [
   {
     quote:
-      "Anmay Tech Solutions exceeded our expectations with a professional website and seamless development process. Their team was responsive, reliable, and delivered on time.",
+      "TechSpiderHunter exceeded our expectations with a professional website and seamless development process. Their team was responsive, reliable, and delivered on time.",
     name: "Business Owner",
     role: "Website Development Client",
     metric: "Delivered on time",
@@ -368,7 +368,7 @@ const blogPosts = [
 
 const faqs = [
   {
-    question: "What services does Anmay Tech Solutions provide?",
+    question: "What services does TechSpiderHunter provide?",
     answer:
       "We offer web development, mobile app development, custom software, AI solutions, cloud services, UI/UX design, and business automation.",
   },
@@ -468,13 +468,13 @@ export default function Home() {
               <div className="laptop-screen">
                 <div className="screen-logo">
                   <Image
-                    alt="Anmay logo"
-                    className="h-7 w-7 object-contain"
+                    alt="TechSpiderHunter logo"
+                    className="h-7 w-7 rounded object-contain"
                     height={56}
-                    src="/anmay-logo.png"
+                    src="/techspiderhunter-logo.png"
                     width={56}
                   />
-                  ANMAY
+                  TechSpiderHunter
                 </div>
                 <h2>
                   Delivering Solutions
@@ -510,7 +510,7 @@ export default function Home() {
         <div className="about-glow" aria-hidden="true" />
         <div className="mx-auto grid max-w-[1460px] gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="about-title" data-reveal>
-            <p>About Anmay Tech Solutions</p>
+            <p>About TechSpiderHunter</p>
             <h2>Technology partners for scalable digital transformation.</h2>
             <div className="about-visual-stage" aria-hidden="true">
               <div className="about-visual-grid" />
@@ -535,13 +535,13 @@ export default function Home() {
           </div>
           <div className="about-content" data-reveal>
             <p>
-              <strong>Anmay Tech Solutions</strong> is a technology-driven software development company dedicated to helping businesses transform ideas into innovative digital solutions. We specialize in building high-performance web applications, mobile apps, enterprise software, AI-powered solutions, and cloud-based platforms tailored to meet modern business needs.
+              <strong>TechSpiderHunter</strong> is a technology-driven software development company dedicated to helping businesses transform ideas into innovative digital solutions. We specialize in building high-performance web applications, mobile apps, enterprise software, AI-powered solutions, and cloud-based platforms tailored to meet modern business needs.
             </p>
             <p>
               Our team combines technical expertise, creative thinking, and industry best practices to deliver scalable, secure, and user-friendly software. From startups to established enterprises, we partner with clients to create digital products that drive growth, improve efficiency, and enhance customer experiences.
             </p>
             <p>
-              At Anmay Tech Solutions, we believe in quality, transparency, and long-term partnerships. Every project is approached with a focus on innovation, reliability, and delivering measurable business value.
+              At TechSpiderHunter, we believe in quality, transparency, and long-term partnerships. Every project is approached with a focus on innovation, reliability, and delivering measurable business value.
             </p>
             <div className="about-pill-grid">
               <article>
@@ -689,7 +689,7 @@ export default function Home() {
         <div className="mx-auto max-w-[1460px]">
           <div className="choose-heading">
             <p>Why Choose Us</p>
-            <h2>Why Choose Anmay Tech Solutions</h2>
+            <h2>Why Choose TechSpiderHunter</h2>
           </div>
           <div className="choose-grid">
             {whyChooseItems.map((item, index) => (
@@ -963,7 +963,7 @@ export default function Home() {
               <p>Call to Action</p>
               <h2>Let&apos;s Build Something Amazing Together</h2>
               <span>
-                Ready to transform your ideas into powerful digital solutions? Whether you&apos;re a startup, growing business, or enterprise, <strong>Anmay Tech Solutions</strong> is here to help you innovate, scale, and succeed.
+                Ready to transform your ideas into powerful digital solutions? Whether you&apos;re a startup, growing business, or enterprise, <strong>TechSpiderHunter</strong> is here to help you innovate, scale, and succeed.
               </span>
               <strong>
                 Let&apos;s discuss your project and create technology that drives real business growth.
@@ -1005,7 +1005,7 @@ export default function Home() {
                 <a href="mailto:anmaytechsolutions@gmail.com?subject=Custom Quote Request">
                   Get a Custom Quote
                 </a>
-                <a href="mailto:anmaytechsolutions@gmail.com?subject=Contact Anmay Tech Solutions Team">
+                <a href="mailto:anmaytechsolutions@gmail.com?subject=Contact TechSpiderHunter Team">
                   Contact Our Team
                 </a>
               </div>
@@ -1047,13 +1047,13 @@ export default function Home() {
           <FooterColumn title="Projects" items={footerProjectItems} />
           <div>
             <Image
-              alt="Anmay Tech Solutions"
-              className="h-16 w-16 object-contain"
+              alt="TechSpiderHunter"
+              className="h-16 w-16 rounded-xl bg-white p-1 object-contain shadow-md"
               height={128}
-              src="/anmay-logo.png"
+              src="/techspiderhunter-logo.png"
               width={128}
             />
-            <h3 className="mt-3 text-2xl font-black">ANMAY</h3>
+            <h3 className="mt-3 text-2xl font-black">TechSpiderHunter</h3>
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-white/70">
               Tech Solutions
             </p>

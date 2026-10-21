@@ -25,9 +25,9 @@ export function AnimationRuntime() {
 
   useEffect(() => {
     [
-      "/anmay-loader-logo-transparent.png",
-      "/anmay-header-logo-premium.png",
-      "/anmay-logo.png",
+      "/techspiderhunter-loader-logo.png",
+      "/techspiderhunter-header-logo.png",
+      "/techspiderhunter-logo.png",
     ].forEach((src) => {
       const image = new window.Image();
       image.src = src;
@@ -319,19 +319,19 @@ export function AnimationRuntime() {
             </div>
             <div className="loader-ring" aria-hidden="true" />
             <Image
-              alt="Anmay Tech Solutions"
+              alt="TechSpiderHunter"
               className="loader-logo-image"
-              height={134}
+              height={515}
               unoptimized
               priority
-              src="/anmay-loader-logo-transparent.png"
-              width={205}
+              src="/techspiderhunter-loader-logo.png"
+              width={960}
             />
           </div>
           <div className="loader-copy">
             {isLogoReveal ? (
               <>
-                <strong>ANMAY</strong>
+                <strong>TechSpiderHunter</strong>
                 <p>
                   Your Success, <span>That&apos;s Our Business</span>
                 </p>

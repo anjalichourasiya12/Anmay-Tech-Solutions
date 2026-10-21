@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     description: project.summary,
     keywords: project.categories,
     openGraph: {
-      title: `${project.title} | Anmay Tech Solutions`,
+      title: `${project.title} | TechSpiderHunter`,
       description: project.summary,
       images: project.image ? [project.image] : undefined,
       type: "article",
@@ -171,7 +171,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <div className="mx-auto max-w-[1460px]">
           <div className="project-page-heading">
             <p>More Projects</p>
-            <h2>Explore related work from Anmay Tech Solutions.</h2>
+            <h2>Explore related work from TechSpiderHunter.</h2>
           </div>
           <div className="project-related-grid">
             {relatedProjects.map((item) => (

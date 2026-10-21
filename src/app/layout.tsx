@@ -4,10 +4,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.anmaytech.com"),
   title: {
-    default: "Anmay Tech Solutions",
-    template: "%s | Anmay Tech Solutions",
+    default: "TechSpiderHunter",
+    template: "%s | TechSpiderHunter",
   },
-  description: "Anmay Tech Solutions builds websites, mobile apps, custom software, AI automation, CRM platforms, cloud solutions, and digital growth systems.",
+  description: "TechSpiderHunter builds websites, mobile apps, custom software, AI automation, CRM platforms, cloud solutions, and digital growth systems.",
   keywords: [
     "Software Development Company",
     "AI Automation",

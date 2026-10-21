@@ -46,13 +46,13 @@ export function SiteHeader() {
       <nav className="site-nav mx-auto grid h-[68px] max-w-[1480px] grid-cols-[220px_1fr_auto] items-center gap-8 px-5 lg:px-7">
         <Link className="header-logo-link flex items-center" href="/">
           <Image
-            alt="Anmay Tech Solutions logo"
-            className="header-logo h-auto w-[190px] object-contain object-left"
-            height={412}
+            alt="TechSpiderHunter logo"
+            className="header-logo h-[48px] max-h-[48px] w-auto max-w-[190px] object-contain object-left"
+            height={515}
             unoptimized
             priority
-            src="/anmay-header-logo-premium.png"
-            width={1566}
+            src="/techspiderhunter-header-logo.png"
+            width={960}
           />
         </Link>
 
@@ -107,13 +107,13 @@ export function SiteHeader() {
       >
         <div className="mobile-site-menu-head">
           <Image
-            alt="Anmay Tech Solutions logo"
-            className="h-auto w-[164px] object-contain object-left"
-            height={412}
+            alt="TechSpiderHunter logo"
+            className="h-[44px] max-h-[44px] w-auto max-w-[164px] object-contain object-left"
+            height={515}
             priority
-            src="/anmay-header-logo-premium.png"
+            src="/techspiderhunter-header-logo.png"
             unoptimized
-            width={1566}
+            width={960}
           />
           <button
             aria-label="Close navigation menu"
