@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,8 +23,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-PRFM45G2";
+
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <GoogleTagManager gtmId={gtmId} />
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
