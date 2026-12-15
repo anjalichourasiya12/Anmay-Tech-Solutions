@@ -18,6 +18,7 @@ const navItems: NavItem[] = [
   { label: "Solutions", href: "/#solutions" },
   { label: "Projects", href: "/projects" },
   { label: "Technologies", href: "/#technologies" },
+  { label: "Lead Form", href: "/lead" },
   // { label: "Blog", href: "/#blog" },
 ];
 
@@ -59,7 +60,7 @@ export function SiteHeader() {
         <div className="nav-menu hidden items-center justify-center gap-1 text-sm font-bold text-[#07142B] lg:flex">
           {navItems.map((item, index) => (
             <Link
-              className={`nav-link group relative flex items-center gap-1.5 transition-colors hover:text-[#C99317] ${
+              className={`nav-link group relative flex items-center gap-1.5 hover:text-[#C99317] ${
                 index === 0 ? "text-[#C99317]" : ""
               }`}
               href={item.href}
@@ -68,7 +69,7 @@ export function SiteHeader() {
               {item.label}
               {item.menu ? <ChevronDown className="h-4 w-4" /> : null}
               <span
-                className={`absolute bottom-4 left-0 h-0.5 rounded-full bg-[#C99317] transition-all duration-300 ${
+                className={`absolute bottom-4 left-0 h-0.5 rounded-full bg-[#C99317] ${
                   index === 0 ? "w-full" : "w-0 group-hover:w-full"
                 }`}
               />
@@ -76,7 +77,7 @@ export function SiteHeader() {
           ))}
         </div>
 
-        <Link className="nav-contact hidden items-center gap-3 md:flex" href="/#contact">
+        <Link className="nav-contact hidden items-center gap-3 md:flex" href="/contact">
           Contact Us
           <ArrowUpRight className="h-5 w-5" />
         </Link>
@@ -134,7 +135,7 @@ export function SiteHeader() {
           ))}
         </div>
 
-        <Link className="mobile-site-contact" href="/#contact" onClick={() => setIsMenuOpen(false)}>
+        <Link className="mobile-site-contact" href="/contact" onClick={() => setIsMenuOpen(false)}>
           Contact Us
           <ArrowUpRight className="h-5 w-5" />
         </Link>

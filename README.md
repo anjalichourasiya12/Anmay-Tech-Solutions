@@ -1,3 +1,5 @@
+Admin login: techmayank75@gmail.com / Admin@123
+
 # TechSpiderHunter
 
 This is a [Next.js](https://nextjs.org) `16.2.11` project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).

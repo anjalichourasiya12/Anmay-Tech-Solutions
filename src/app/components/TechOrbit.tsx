@@ -110,14 +110,12 @@ export function TechOrbit() {
     goldLight.position.set(-2, 2, 2);
     scene.add(goldLight);
 
-    const mouse = new THREE.Vector2();
-    const onPointerMove = (event: PointerEvent) => {
-      const rect = mount.getBoundingClientRect();
-      mouse.x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-      mouse.y = -((event.clientY - rect.top) / rect.height - 0.5) * 2;
-    };
+    cube.rotation.set(0.14, 0.55, 0);
+    wire.rotation.set(0.14, -0.45, 0);
 
-    mount.addEventListener("pointermove", onPointerMove);
+    const renderScene = () => {
+      renderer.render(scene, camera);
+    };
 
     const resize = () => {
       const width = Math.max(mount.clientWidth, 1);
@@ -128,35 +126,14 @@ export function TechOrbit() {
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
+      renderScene();
     };
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(mount);
     resize();
 
-    let animationFrame = 0;
-    const animate = () => {
-      const time = performance.now() * 0.001;
-      group.rotation.y = THREE.MathUtils.lerp(group.rotation.y, mouse.x * 0.08, 0.035);
-      group.rotation.x = THREE.MathUtils.lerp(group.rotation.x, mouse.y * 0.05, 0.035);
-      cube.rotation.y = time * 0.42;
-      cube.rotation.x = Math.sin(time * 0.9) * 0.14;
-      wire.rotation.y = -time * 0.35;
-      wire.rotation.x = cube.rotation.x;
-      rings.forEach((ring, index) => {
-        ring.rotation.z = time * (0.4 + index * 0.18);
-        ring.scale.setScalar(1 + Math.sin(time * 1.4 + index) * 0.04);
-      });
-      particles.rotation.y = time * 0.018;
-      renderer.render(scene, camera);
-      animationFrame = requestAnimationFrame(animate);
-    };
-
-    animate();
-
     return () => {
-      cancelAnimationFrame(animationFrame);
-      mount.removeEventListener("pointermove", onPointerMove);
       resizeObserver.disconnect();
       renderer.dispose();
       mount.removeChild(renderer.domElement);

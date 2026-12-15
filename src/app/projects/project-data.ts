@@ -17,6 +17,8 @@ export type Project = {
   techGroups: { title: string; items: string[] }[];
   categories: string[];
   image?: string;
+  liveUrl?: string;
+  liveLabel?: string;
   icon: LucideIcon;
 };
 
@@ -187,6 +189,8 @@ export const projects: Project[] = [
     title: "Multi-Game Mobile Application - Ludo, Sudoku & Casual Gaming Platform",
     eyebrow: "Gaming Platform",
     image: "/project-multi-game.png",
+    liveUrl: "https://play.google.com/store/apps/details?id=com.gameadda.com&hl=en_IN",
+    liveLabel: "View on Google Play",
     icon: Smartphone,
     summary:
       "A multi-game mobile platform with Ludo, Sudoku, casual games, multiplayer gameplay, rewards, leaderboards, tournaments, and cloud synchronization.",

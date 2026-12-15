@@ -38,7 +38,7 @@ export default function ProjectsPage() {
               Explore detailed software, mobile app, AI, CRM, extension, and automation case pages with technology stacks, features, categories, and implementation context.
             </span>
             <div className="projects-list-actions">
-              <a href="mailto:info@anmaytech.com">
+              <a href="mailto:techmayank75@gmail.com">
                 Start a Similar Project
                 <ArrowUpRight className="h-5 w-5" />
               </a>
@@ -98,11 +98,24 @@ export default function ProjectsPage() {
                       <small key={category}>{category}</small>
                     ))}
                   </div>
-                  <Link className="portfolio-open-link" href={`/projects/${project.slug}`}>
-                    <Search className="h-4 w-4" />
-                    Open Project
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Link className="portfolio-open-link" href={`/projects/${project.slug}`}>
+                      <Search className="h-4 w-4" />
+                      Open Project
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                    {project.liveUrl ? (
+                      <a
+                        className="portfolio-open-link"
+                        href={project.liveUrl}
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        {project.liveLabel || "Live App"}
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
               </article>
             ))}

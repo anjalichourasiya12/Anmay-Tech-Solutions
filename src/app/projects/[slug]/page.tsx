@@ -66,10 +66,16 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <h1>{project.title}</h1>
             <span>{project.summary}</span>
             <div className="project-detail-actions">
-              <a href="mailto:info@anmaytech.com">
+              {project.liveUrl ? (
+                <a href={project.liveUrl} rel="noreferrer" target="_blank">
+                  {project.liveLabel || "View Live App"}
+                  <ArrowUpRight className="h-5 w-5" />
+                </a>
+              ) : null}
+              <Link href="/lead">
                 Build Similar Project
                 <ArrowUpRight className="h-5 w-5" />
-              </a>
+              </Link>
               <Link href="/projects">
                 View All Projects
               </Link>

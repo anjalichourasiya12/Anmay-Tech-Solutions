@@ -433,15 +433,30 @@ export default function Home() {
               scale, and grow in the digital era.
             </p>
 
-            <div className="hero-sequence mt-7 flex flex-col gap-4 sm:flex-row" style={{ "--hero-delay": "500ms" } as CSSProperties}>
-              <a className="primary-btn magnetic-btn" data-magnetic href="#services">
+            <div className="hero-sequence mt-7 flex flex-col gap-4 sm:flex-row">
+              <a className="primary-btn" href="#services">
                 Explore Our Services
                 <ArrowUpRight className="h-5 w-5" />
               </a>
-              <a className="secondary-btn" href="#contact">
+              <Link className="secondary-btn" href="/lead">
                 Get Free Consultation
                 <Headphones className="h-5 w-5" />
-              </a>
+              </Link>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-200/80 pt-5 text-xs font-bold text-slate-600">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 text-[#0A5BD7]" />
+                50+ Projects Delivered
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Star className="h-4 w-4 text-[#C99317]" />
+                99.99% Client Satisfaction
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock3 className="h-4 w-4 text-[#0A5BD7]" />
+                24h Consultation Response
+              </span>
             </div>
 
           </div>
@@ -595,13 +610,7 @@ export default function Home() {
                 <stat.icon className="h-8 w-8" />
               </span>
               <div>
-                <strong
-                  data-count={Number.parseFloat(stat.value)}
-                  data-count-display={stat.value}
-                  data-suffix={stat.value.replace(/[0-9.]/g, "")}
-                >
-                  0{stat.value.replace(/[0-9.]/g, "")}
-                </strong>
+                <strong>{stat.value}</strong>
                 <p>{stat.label}</p>
               </div>
             </div>
@@ -613,39 +622,57 @@ export default function Home() {
         <div className="projects-glow" aria-hidden="true" />
         <div className="mx-auto max-w-[1460px]">
           <SectionHeader title="Our Recent Projects" action="View All Projects" href="/projects" />
-          <div className="projects-carousel" aria-label="Recent projects carousel">
+          <div className="projects-carousel" aria-label="Recent projects">
             <div className="projects-grid">
-              {[...projects, ...projects].map((project, index) => {
-                const isDuplicate = index >= projects.length;
-
-                return (
-                  <article
-                    aria-hidden={isDuplicate}
-                    className={`project-card ${isDuplicate ? "project-card-duplicate" : ""}`}
-                    data-reveal
-                    key={`${project.title}-${index}`}
-                    style={{ "--reveal-delay": `${(index % projects.length) * 80}ms` } as CSSProperties}
-                  >
-                    <ProjectVisual image={project.image} title={project.title} type={project.visual} />
-                    <div className="p-5">
-                      <p className="text-xs font-black uppercase text-[#0A5BD7]">
-                        {project.type}
-                      </p>
-                      <h3 className="mt-2 text-lg font-black text-[#07142B]">{project.title}</h3>
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {project.tags.map((tag) => (
-                          <span className="tag" key={tag}>
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                      <Link className="card-arrow" href={`/projects/${project.slug}`} tabIndex={isDuplicate ? -1 : undefined}>
-                        <ArrowUpRight className="h-4 w-4" />
-                      </Link>
+              {projects.map((project) => (
+                <article className="project-card" key={project.title}>
+                  <ProjectVisual image={project.image} title={project.title} type={project.visual} />
+                  <div className="p-5">
+                    <p className="text-xs font-black uppercase text-[#0A5BD7]">
+                      {project.type}
+                    </p>
+                    <h3 className="mt-2 text-lg font-black text-[#07142B]">{project.title}</h3>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <span className="tag" key={tag}>
+                          {tag}
+                        </span>
+                      ))}
                     </div>
-                  </article>
-                );
-              })}
+                    <Link className="card-arrow" href={`/projects/${project.slug}`}>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+              <article className="flex flex-col justify-between rounded-[20px] border border-[#0A5BD7]/30 bg-gradient-to-br from-[#07142B] to-[#0A5BD7] p-7 text-white shadow-[0_24px_68px_rgba(15,23,42,0.16)]">
+                <div>
+                  <span className="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#FDE68A]">
+                    Your Next Product
+                  </span>
+                  <h3 className="mt-4 text-2xl font-black leading-snug text-white">
+                    Have a Custom Software, App, or AI Idea?
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-200">
+                    Share your requirements with our engineering team and get a clear roadmap, timeline, and custom quote within 24 hours.
+                  </p>
+                </div>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link
+                    className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-extrabold text-[#07142B] hover:bg-[#EFF6FF]"
+                    href="/lead"
+                  >
+                    Start Your Project
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-4 py-3 text-xs font-bold text-white hover:bg-white/10"
+                    href="/projects"
+                  >
+                    All Projects
+                  </Link>
+                </div>
+              </article>
             </div>
           </div>
         </div>
@@ -985,29 +1012,29 @@ export default function Home() {
                   </span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
-                <a href="mailto:anmaytechsolutions@gmail.com">
+                <a href="mailto:techmayank75@gmail.com">
                   <Mail className="h-5 w-5" />
                   <span>
                     Email
-                    <strong>anmaytechsolutions@gmail.com</strong>
+                    <strong>techmayank75@gmail.com</strong>
                   </span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
               <div className="contact-cta-actions">
-                <a className="contact-cta-primary" href="https://wa.me/918305546538" target="_blank" rel="noreferrer">
+                <Link className="contact-cta-primary" href="/lead">
                   Get Started Today
                   <ArrowUpRight className="h-5 w-5" />
-                </a>
-                <a href="mailto:anmaytechsolutions@gmail.com?subject=Free Consultation Request">
+                </Link>
+                <Link href="/lead">
                   Request a Free Consultation
-                </a>
-                <a href="mailto:anmaytechsolutions@gmail.com?subject=Custom Quote Request">
+                </Link>
+                <Link href="/lead">
                   Get a Custom Quote
-                </a>
-                <a href="mailto:anmaytechsolutions@gmail.com?subject=Contact TechSpiderHunter Team">
+                </Link>
+                <Link href="/contact">
                   Contact Our Team
-                </a>
+                </Link>
               </div>
             </div>
 
