@@ -33,6 +33,7 @@ async function main() {
     port,
     user,
     password,
+    allowPublicKeyRetrieval: true,
     multipleStatements: true,
   });
 
@@ -56,7 +57,7 @@ async function main() {
     }
 
     const adminEmail = process.env.SEED_ADMIN_EMAIL || "techmayank75@gmail.com";
-    const adminPassword = process.env.SEED_ADMIN_PASSWORD || "Admin@123";
+    const adminPassword = process.env.SEED_ADMIN_PASSWORD || "Admin@@##012522";
     const adminName = process.env.SEED_ADMIN_NAME || "Mayank (Super Admin)";
 
     const [existingUsers] = await connection.execute(
