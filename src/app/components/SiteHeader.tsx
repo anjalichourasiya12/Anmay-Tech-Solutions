@@ -18,7 +18,6 @@ const navItems: NavItem[] = [
   { label: "Solutions", href: "/#solutions" },
   { label: "Projects", href: "/projects" },
   { label: "Technologies", href: "/#technologies" },
-  { label: "Lead Form", href: "/lead" },
   // { label: "Blog", href: "/#blog" },
 ];
 

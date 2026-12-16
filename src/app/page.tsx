@@ -438,7 +438,7 @@ export default function Home() {
                 Explore Our Services
                 <ArrowUpRight className="h-5 w-5" />
               </a>
-              <Link className="secondary-btn" href="/lead">
+              <Link className="secondary-btn" href="/contact">
                 Get Free Consultation
                 <Headphones className="h-5 w-5" />
               </Link>
@@ -660,7 +660,7 @@ export default function Home() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-extrabold text-[#07142B] hover:bg-[#EFF6FF]"
-                    href="/lead"
+                    href="/contact"
                   >
                     Start Your Project
                     <ArrowUpRight className="h-4 w-4" />
@@ -1022,14 +1022,14 @@ export default function Home() {
                 </a>
               </div>
               <div className="contact-cta-actions">
-                <Link className="contact-cta-primary" href="/lead">
+                <Link className="contact-cta-primary" href="/contact">
                   Get Started Today
                   <ArrowUpRight className="h-5 w-5" />
                 </Link>
-                <Link href="/lead">
+                <Link href="/contact">
                   Request a Free Consultation
                 </Link>
-                <Link href="/lead">
+                <Link href="/contact">
                   Get a Custom Quote
                 </Link>
                 <Link href="/contact">

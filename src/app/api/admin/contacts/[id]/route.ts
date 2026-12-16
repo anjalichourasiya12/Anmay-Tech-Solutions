@@ -23,12 +23,35 @@ export async function PATCH(
   }
 
   const body = await request.json();
-  const status = String(body.status || "");
-  if (!VALID_STATUSES.includes(status)) {
-    return NextResponse.json({ error: "Invalid status" }, { status: 400 });
+  const updates: string[] = [];
+  const params: unknown[] = [];
+
+  if (body.status !== undefined) {
+    const status = String(body.status);
+    if (!VALID_STATUSES.includes(status)) {
+      return NextResponse.json({ error: "Invalid status" }, { status: 400 });
+    }
+    updates.push("status = ?");
+    params.push(status);
   }
 
-  await query("UPDATE contact_us SET status = ? WHERE id = ?", [status, contactId]);
+  if (body.assigned_to !== undefined) {
+    const assignedTo = body.assigned_to ? Number(body.assigned_to) : null;
+    updates.push("assigned_to = ?");
+    params.push(assignedTo);
+  }
+
+  if (body.notes !== undefined) {
+    updates.push("notes = ?");
+    params.push(String(body.notes || ""));
+  }
+
+  if (updates.length === 0) {
+    return NextResponse.json({ error: "No fields to update" }, { status: 400 });
+  }
+
+  params.push(contactId);
+  await query(`UPDATE contact_us SET ${updates.join(", ")} WHERE id = ?`, params);
   return NextResponse.json({ ok: true });
 }
 

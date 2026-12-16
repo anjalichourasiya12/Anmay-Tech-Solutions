@@ -56,11 +56,17 @@ CREATE TABLE IF NOT EXISTS contact_us (
   name VARCHAR(120) NOT NULL,
   email VARCHAR(190) NOT NULL,
   phone VARCHAR(40) NULL,
+  company VARCHAR(160) NULL,
+  service VARCHAR(120) NULL,
+  budget VARCHAR(80) NULL,
   subject VARCHAR(200) NOT NULL,
   message TEXT NOT NULL,
   status ENUM('unread', 'read', 'replied', 'archived') NOT NULL DEFAULT 'unread',
+  assigned_to INT UNSIGNED NULL,
+  notes TEXT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_contact_us_status (status),
-  INDEX idx_contact_us_created_at (created_at)
+  INDEX idx_contact_us_created_at (created_at),
+  CONSTRAINT fk_contact_us_assigned_to FOREIGN KEY (assigned_to) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

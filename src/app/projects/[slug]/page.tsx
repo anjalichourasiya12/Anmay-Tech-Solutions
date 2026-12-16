@@ -72,7 +72,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   <ArrowUpRight className="h-5 w-5" />
                 </a>
               ) : null}
-              <Link href="/lead">
+              <Link href="/contact">
                 Build Similar Project
                 <ArrowUpRight className="h-5 w-5" />
               </Link>

@@ -36,8 +36,7 @@ const navGroups: NavGroup[] = [
   {
     label: "CRM & Inquiries",
     items: [
-      { href: "/admin/leads", label: "Leads Pipeline", icon: Sparkles },
-      { href: "/admin/contacts", label: "Contact Messages", icon: Mail },
+      { href: "/admin/contacts", label: "Contact Inquiries", icon: Mail },
     ],
   },
   {
@@ -199,14 +198,6 @@ export function AdminShell({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Link
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-xs font-bold text-[#334155] hover:border-[#0A5BD7] hover:text-[#0A5BD7]"
-              href="/lead"
-              target="_blank"
-            >
-              Lead Form
-              <ExternalLink className="h-3.5 w-3.5" />
-            </Link>
             <Link
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-xs font-bold text-[#334155] hover:border-[#0A5BD7] hover:text-[#0A5BD7]"
               href="/contact"

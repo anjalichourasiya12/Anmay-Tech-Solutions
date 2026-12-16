@@ -42,6 +42,24 @@ async function main() {
     const schemaSql = fs.readFileSync(schemaPath, "utf8").replace(/anmay_tech/g, database);
     await connection.query(schemaSql);
 
+    // Ensure contact_us has extended inquiry columns if table existed from earlier schema
+    const extraContactColumns = [
+      "ALTER TABLE contact_us ADD COLUMN company VARCHAR(160) NULL AFTER phone",
+      "ALTER TABLE contact_us ADD COLUMN service VARCHAR(120) NULL AFTER company",
+      "ALTER TABLE contact_us ADD COLUMN budget VARCHAR(80) NULL AFTER service",
+      "ALTER TABLE contact_us ADD COLUMN assigned_to INT UNSIGNED NULL AFTER status",
+      "ALTER TABLE contact_us ADD COLUMN notes TEXT NULL AFTER assigned_to",
+    ];
+    for (const alterSql of extraContactColumns) {
+      try {
+        await connection.execute(alterSql);
+      } catch (err) {
+        if (err?.code !== "ER_DUP_FIELDNAME") {
+          throw err;
+        }
+      }
+    }
+
     const defaultRoles = [
       ["super_admin", "Full access to leads, contacts, users, and roles"],
       ["admin", "Manage leads, contacts, users, and roles"],
