@@ -37,6 +37,7 @@ const footerNavItems = [
   { label: "Projects", href: "/projects" },
   { label: "Technologies", href: "/#technologies" },
   { label: "Contact Us", href: "/#contact" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
 ];
 const footerProjectItems = portfolioProjects.map((project) => ({
   label: project.title.split(" - ")[0],
@@ -90,7 +91,43 @@ const stats = [
   { icon: Star, value: "99.99%", label: "Client Satisfaction" },
 ];
 
-const projects = [
+const projects: Array<{
+  slug: string;
+  type: string;
+  title: string;
+  tags: string[];
+  visual: string;
+  image: string;
+  externalUrl?: string;
+  noLink?: boolean;
+}> = [
+  {
+    slug: "sebi-research-analyst-portal-groww-ui",
+    type: "Fintech & SEBI Portal",
+    title: "SEBI Research Analyst Portal — Groww-Style Fintech Web Platform",
+    tags: ["Laravel", "Next.js", "KYC & MITC", "Client Portal"],
+    visual: "website",
+    image: "/project-sebi-research-groww.jpg",
+    externalUrl: "https://marketresearch.techspiderhunter.com/",
+  },
+  {
+    slug: "sebi-market-research-cosmic-ui",
+    type: "Market Intelligence",
+    title: "SEBI Market Research Platform — Dark Institutional Web UI",
+    tags: ["Laravel", "Next.js", "Live Ticker", "Admin Panel"],
+    visual: "website",
+    image: "/project-sebi-research-earth.jpg",
+    noLink: true,
+  },
+  {
+    slug: "transparent-markets-globe-portal",
+    type: "Research Advisory",
+    title: "Transparent Markets Research Portal — 3D Globe & Advisory Suite",
+    tags: ["Next.js", "KYC Flow", "SEBI Compliance", "Analytics"],
+    visual: "website",
+    image: "/project-sebi-research-globe.png",
+    noLink: true,
+  },
   {
     slug: "crm-notification-management-system",
     type: "CRM Solution",
@@ -626,7 +663,13 @@ export default function Home() {
             <div className="projects-grid">
               {projects.map((project) => (
                 <article className="project-card" key={project.title}>
-                  <ProjectVisual image={project.image} title={project.title} type={project.visual} />
+                  {project.externalUrl ? (
+                    <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" className="block">
+                      <ProjectVisual image={project.image} title={project.title} type={project.visual} />
+                    </a>
+                  ) : (
+                    <ProjectVisual image={project.image} title={project.title} type={project.visual} />
+                  )}
                   <div className="p-5">
                     <p className="text-xs font-black uppercase text-[#0A5BD7]">
                       {project.type}
@@ -639,9 +682,21 @@ export default function Home() {
                         </span>
                       ))}
                     </div>
-                    <Link className="card-arrow" href={`/projects/${project.slug}`}>
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Link>
+                    {project.externalUrl ? (
+                      <a
+                        className="card-arrow"
+                        href={project.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${project.title}`}
+                      >
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    ) : !project.noLink ? (
+                      <Link className="card-arrow" href={`/projects/${project.slug}`}>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                    ) : null}
                   </div>
                 </article>
               ))}

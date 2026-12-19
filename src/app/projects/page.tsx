@@ -76,13 +76,25 @@ export default function ProjectsPage() {
               >
                 <div className="portfolio-project-visual">
                   {project.image ? (
-                    <Image
-                      alt={project.title}
-                      className="portfolio-project-image"
-                      fill
-                      sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
-                      src={project.image}
-                    />
+                    project.liveUrl ? (
+                      <a href={project.liveUrl} rel="noreferrer" target="_blank" className="block h-full w-full">
+                        <Image
+                          alt={project.title}
+                          className="portfolio-project-image"
+                          fill
+                          sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+                          src={project.image}
+                        />
+                      </a>
+                    ) : (
+                      <Image
+                        alt={project.title}
+                        className="portfolio-project-image"
+                        fill
+                        sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+                        src={project.image}
+                      />
+                    )
                   ) : (
                     <div className="portfolio-project-icon">
                       <project.icon className="h-12 w-12" />
@@ -98,24 +110,27 @@ export default function ProjectsPage() {
                       <small key={category}>{category}</small>
                     ))}
                   </div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <Link className="portfolio-open-link" href={`/projects/${project.slug}`}>
-                      <Search className="h-4 w-4" />
-                      Open Project
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Link>
-                    {project.liveUrl ? (
-                      <a
-                        className="portfolio-open-link"
-                        href={project.liveUrl}
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        {project.liveLabel || "Live App"}
-                        <ArrowUpRight className="h-4 w-4" />
-                      </a>
-                    ) : null}
-                  </div>
+                  {!project.noLink && (
+                    <div className="flex flex-wrap items-center gap-3">
+                      {project.liveUrl ? (
+                        <a
+                          className="portfolio-open-link"
+                          href={project.liveUrl}
+                          rel="noreferrer"
+                          target="_blank"
+                        >
+                          {project.liveLabel || "Live App"}
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      ) : (
+                        <Link className="portfolio-open-link" href={`/projects/${project.slug}`}>
+                          <Search className="h-4 w-4" />
+                          Open Project
+                          <ArrowUpRight className="h-4 w-4" />
+                        </Link>
+                      )}
+                    </div>
+                  )}
                 </div>
               </article>
             ))}

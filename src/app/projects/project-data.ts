@@ -19,10 +19,79 @@ export type Project = {
   image?: string;
   liveUrl?: string;
   liveLabel?: string;
+  noLink?: boolean;
   icon: LucideIcon;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "sebi-research-analyst-portal-groww-ui",
+    title: "SEBI Research Analyst Portal — Groww-Style Fintech Web Platform",
+    eyebrow: "Fintech & SEBI Research Portal",
+    image: "/project-sebi-research-groww.jpg",
+    liveUrl: "https://marketresearch.techspiderhunter.com/",
+    liveLabel: "Visit Live Site",
+    icon: ShieldCheck,
+    summary:
+      "White-label SEBI Research Analyst platform featuring digital KYC onboarding, MITC agreements, client portal, UPI/bank payments, pricing plans, research blog, and Admin Panel.",
+    description: [
+      "A complete white-label web platform built for SEBI-registered Research Analysts with clean Groww-inspired fintech UI, client onboarding, and full regulatory disclosures.",
+    ],
+    features: [
+      "Digital KYC & MITC Agreement Workflow",
+      "Client Login Portal & Active Plan Tracking",
+      "Dynamic Pricing Plans & UPI/Bank Payments",
+      "Research Blog & Admin Settings Management",
+    ],
+    techGroups: [
+      { title: "Stack", items: ["Laravel", "Next.js", "MySQL", "Tailwind CSS"] },
+    ],
+    categories: ["Fintech", "SEBI Compliance", "KYC", "Client Portal"],
+  },
+  {
+    slug: "sebi-market-research-cosmic-ui",
+    title: "SEBI Market Research Platform — Dark Institutional Web UI",
+    eyebrow: "Market Intelligence",
+    image: "/project-sebi-research-earth.jpg",
+    noLink: true,
+    icon: Laptop,
+    summary:
+      "Dark institutional market research portal featuring live market ticker, service categories, pricing tables, and SEBI compliance workflows.",
+    description: [
+      "Institutional-grade market research web portal with live market indices ticker, client authentication, and admin management.",
+    ],
+    features: [
+      "Live Indian Market Indices Ticker",
+      "Service Categories & Pricing Plans",
+      "Client & Admin Portals",
+    ],
+    techGroups: [
+      { title: "Stack", items: ["Laravel", "Next.js", "MySQL"] },
+    ],
+    categories: ["Market Intelligence", "Web Platform", "Admin Panel"],
+  },
+  {
+    slug: "transparent-markets-globe-portal",
+    title: "Transparent Markets Research Portal — 3D Globe & Advisory Suite",
+    eyebrow: "Research Advisory",
+    image: "/project-sebi-research-globe.png",
+    noLink: true,
+    icon: ShieldCheck,
+    summary:
+      "Modern research advisory web experience with 3D globe hero, transparent SEBI disclosures, and streamlined KYC verification.",
+    description: [
+      "Modern advisory portal designed for SEBI-registered analysts with KYC verification, research insights, and client dashboard.",
+    ],
+    features: [
+      "3D Globe Hero Interface",
+      "KYC Verification & Compliance",
+      "Research & Pricing Modules",
+    ],
+    techGroups: [
+      { title: "Stack", items: ["Next.js", "TypeScript", "SEBI Compliance"] },
+    ],
+    categories: ["Research Advisory", "KYC Flow", "Analytics"],
+  },
   {
     slug: "ecommerce-mobile-app",
     title: "E-Commerce Mobile App - Smart Online Shopping & Order Management Platform",

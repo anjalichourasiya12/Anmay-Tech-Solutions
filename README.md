@@ -6,6 +6,12 @@ This is a [Next.js](https://nextjs.org) `16.2.11` project bootstrapped with [`cr
 
 ## Getting Started
 
+
+pm2 delete techspiderhunter-next
+npm run build
+PORT=5002 pm2 start npm --name "techspiderhunter-next" -- start
+pm2 save
+
 Run the development server:
 
 ```bash
